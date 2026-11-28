@@ -44,7 +44,7 @@ const pageLayout=({title,description,pathname,body,data,photo})=>{
 };
 const crumbs=(parts)=>'<nav class="crumbs" aria-label="Navegação estrutural">'+parts.map((p,i)=>i===parts.length-1?'<span aria-current="page">'+html(p.title)+'</span>':'<a href="'+html(p.path)+'">'+html(p.title)+'</a>').join('<span aria-hidden="true">›</span>')+'</nav>';
 const breadcrumbsData=(parts)=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:parts.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,item:SITE+p.path}))});
-const productCard=(p)=>'<article class="item" data-product-id="'+html(p.id)+'"><a href="'+html(productPath(p))+'">'+(img(p)?'<img src="'+html('/'+img(p))+'" alt="Foto de '+html(p.name)+'" loading="lazy">':'<div class="photo-none">Ver detalhes do produto</div>')+'<span class="brand-name">'+html(p.brand)+'</span><h3>'+html(p.name)+'</h3><span class="landing-price">'+html(money(p.price))+'</span><span class="landing-stock">Consulte disponibilidade</span><span class="view">Ver produto e comprar →</span></a></article>';
+const productCard=(p)=>'<article class="item" data-product-id="'+html(p.id)+'"><a href="'+html(productPath(p))+'">'+(img(p)?'<img src="'+html('/'+img(p))+'" alt="Foto de '+html(p.name)+'" loading="lazy">':'<div class="photo-none">Ver detalhes do produto</div>')+'<span class="brand-name">'+html(p.brand)+'</span><h3>'+html(p.name)+'</h3><span class="landing-price">'+html(money(p.price))+'</span><span class="landing-stock"></span><span class="view">Ver produto e comprar →</span></a></article>';
 const cardGrid=(products)=>'<div class="grid">'+products.filter(p=>presentation.hasPhoto(p)).map(productCard).join('')+'</div>';
 const groups=[
  {path:'/categoria/skincare/',title:'Skincare e cuidados com a pele',search:'Skincare e cosméticos faciais online',intro:'Descubra séruns, cremes, máscaras e cuidados faciais de marcas selecionadas pela Kaia Glow. Compare as apresentações, veja fotos e conheça as características de cada produto.',select:p=>p.category==='Skincare'},
@@ -102,14 +102,14 @@ export async function generateKaiaSeoPages(source,output){
    +(img(product)?'<img src="'+html('/'+img(product))+'" alt="'+html(product.name)+'" fetchpriority="high">':'<div class="photo-none large">Consulte as informações do produto com a equipe</div>')
    +'</div><div class="details"><span class="eyebrow">'+html(product.brand)+' · '+html(product.category)+'</span><h1>'+html(product.name)+'</h1>'
    +'<p class="intro">'+html(shorten(description,240))+'</p>'
-   +'<p class="landing-price" id="landingPrice">'+html(money(product.price))+'</p><p class="callout" id="landingAvailability" role="status">Confira a disponibilidade na sacola. Você verá o frete e o total antes de qualquer pagamento.</p>'
+   +'<p class="landing-price" id="landingPrice">'+html(money(product.price))+'</p><p class="callout" id="landingAvailability" role="status">Verifique as opções de compra e consulte o frete pelo CEP antes de pagar.</p>'
    +'<a class="button" id="landingBuy" href="/#produto-'+encodeURIComponent(product.id)+'">Ver produto na loja</a>'
    +'<a class="button secondary" href="/atendimento.html">Consultar atendimento</a></div></article>'
    +'<section class="content"><h2>Descrição e características</h2><p>'+html(paragraphs)+'</p></section>'
    +(related.length?'<section class="content"><h2>Descubra produtos relacionados</h2>'+cardGrid(related)+'</section>':'')
    +'<section class="content"><h2>Continue explorando</h2><div class="pills">'+linkToCategory+brandLinks+'</div></section>';
   await writePage(output,pathname,pageLayout({
-   title:product.name+' | Kaia Glow',description:'Conheça '+shorten(product.name,100)+' na Kaia Glow. Veja detalhes, preço e opções de entrega.',
+   title:product.name+' | Kaia Glow',description:product.name.length<=95?'Conheça '+product.name+' na Kaia Glow. Veja preço e opções de entrega.':'Veja a apresentação, o preço e as opções de entrega deste produto na Kaia Glow.',
    pathname,body,data,photo:img(product)
   }));
   if(presentation.hasPhoto(product))urls.push(pathname);
@@ -174,6 +174,12 @@ export async function generateKaiaSeoPages(source,output){
   if(idx<0)throw Error('Rodapé da vitrine não encontrado; recusa inserir hubs SEO');
   home=home.slice(0,idx)+hub+home.slice(idx);
  }
+ const featuredLinks=products.filter(p=>presentation.hasPhoto(p)).slice(0,8).map(p=>
+  '<article class="product"><h3><a href="'+html(productPath(p))+'">'+html(p.name)+'</a></h3></article>'
+ ).join('');
+ const catalogSlot='<div class="products" id="products"></div>';
+ if(!home.includes(catalogSlot))throw Error('Grade do catálogo não encontrada na página inicial');
+ home=home.replace(catalogSlot,'<div class="products" id="products">'+featuredLinks+'</div>');
  await writeFile(homePath,home);
  const publicUrls=['/','/sobre.html','/atendimento.html','/privacidade.html','/como-funciona-privacidade.html','/termos-de-uso.html','/entregas-trocas-devolucoes.html',...urls];
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n'

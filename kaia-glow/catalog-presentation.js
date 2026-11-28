@@ -6,6 +6,15 @@
   product.description=cleanDescription(product.description);
   if(product.sku==='KG-MED-PDRNPINK-MASK-28G'&&/1 máscara/i.test(product.name))
    product.description=product.description.replace(/Conteúdo:\s*2 máscaras faciais em gel/gi,'Apresentação anunciada: 28 g / 1 máscara');
+  if(String(product.id)==='358017228'){
+   product.brand='VT Cosmetics';
+   product.description='Sérum facial VT Cosmetics Reedle Shot 300, em embalagem de 50 ml. Confira a composição, a frequência de aplicação e as precauções no rótulo.';
+  }
+  if(String(product.id)==='351518277'){
+   product.brand='shaishaishai';
+   product.name=product.name.replace(/^Maishaishai\b/i,'shaishaishai');
+   product.description='Sérum facial shaishaishai Repair Milky Bubble Serum, com apresentação em espuma. Confira a composição e o modo de uso no rótulo.';
+  }
   const brand=String(product.brand||'').trim();
   product.brand=/^d[’']alba$/i.test(brand)?'d’Alba':/^vt(?: cosmetics)?$/i.test(brand)?'VT Cosmetics':brand;
   return product;
