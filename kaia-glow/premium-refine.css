@@ -539,3 +539,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .kaia-product-brief{font-size:12px;line-height:1.6;color:#735c68;margin:7px 0 12px;min-height:36px}.kaia-ritual-more{padding-block:24px}.kaia-ritual-more>summary{cursor:pointer;font-weight:600;font-size:14px;color:#54233d;min-height:44px}.kaia-ritual-more .ritual-details{padding-block:20px}
 @media(max-width:760px){.kaia-welcome{padding:20px;align-items:flex-start;flex-direction:column;gap:16px}.kaia-welcome h2{font-size:25px}.kaia-discover nav{grid-template-columns:repeat(2,minmax(0,1fr))}.kaia-discover nav a{padding:17px 13px}.kaia-discover h2{font-size:28px}.kaia-ready .desire-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kaia-ready .desire-card{padding:10px}.kaia-ready .desire-card img{height:170px}.kaia-ready .desire-card>.button{font-size:11px;padding:12px 7px}.kaia-ready .section-top{flex-wrap:wrap;gap:12px}.kaia-product-brief{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Kaia Glow: welcome campaign uses live text and the existing carousel controls. */
+.campaign-stage .campaign-hero.welcome-campaign {background:#350d20}
+.campaign-stage .campaign-hero.welcome-campaign .campaign-backgrounds {background:linear-gradient(110deg,#240a17 0%,#470e24 63%,#511627 100%)}
+.campaign-stage .campaign-hero .campaign-backgrounds>img[data-welcome-campaign] {left:auto;right:0;width:56%;object-fit:cover;object-position:center 30%;mask-image:linear-gradient(to right,transparent,#000 24%);-webkit-mask-image:linear-gradient(to right,transparent,#000 24%)}
+.campaign-stage .campaign-hero.welcome-campaign .campaign-shade {background:linear-gradient(90deg,#260b19d9 0%,#350b1c88 39%,transparent 77%)}
+.campaign-stage .campaign-hero.welcome-campaign .hero-art {display:none!important}
+.campaign-stage .campaign-hero.welcome-campaign .hero-copy h1 {min-height:0;font-size:clamp(52px,7vw,100px);line-height:.94;margin-bottom:16px}
+.campaign-stage .campaign-hero.welcome-campaign .hero-copy h1 em {color:#f4d39c}
+.campaign-stage .campaign-hero.welcome-campaign #campaignDescription {display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:0}
+.welcome-offer {font:400 clamp(36px,5vw,62px)/1 'Libre Caslon Display',Georgia,serif;color:#f5d5a2}
+.welcome-coupon {border:1px solid #e8b975;border-radius:7px;padding:8px 12px;background:#3b0e1dbb;color:#fff3ea;font-size:14px}
+.welcome-coupon strong {letter-spacing:.06em;color:#ffe2a8}
+.welcome-caption {font-size:12px;color:#f3e5e8}
+@media(max-width:650px){
+ .campaign-stage .campaign-hero .campaign-backgrounds>img[data-welcome-campaign] {width:66%;object-position:center 23%;mask-image:linear-gradient(to right,transparent,#000 32%);-webkit-mask-image:linear-gradient(to right,transparent,#000 32%)}
+ .campaign-stage .campaign-hero.welcome-campaign .campaign-shade {background:linear-gradient(90deg,#260b19ef 0%,#350b1c77 51%,transparent 96%)}
+ .campaign-stage .campaign-hero.welcome-campaign .hero-copy h1 {font-size:clamp(37px,10.4vw,56px);line-height:1;margin-bottom:10px}
+ .campaign-stage .campaign-hero.welcome-campaign #campaignDescription {gap:5px;margin-bottom:12px}
+ .welcome-offer {font-size:35px}
+ .welcome-coupon {font-size:11px;padding:6px 8px}
+ .welcome-caption {font-size:10px}
+}

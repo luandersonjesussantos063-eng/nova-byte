@@ -975,9 +975,9 @@ if(desirePicks.length!==4)console.warn('Kaia Glow: seleção editorial incomplet
 $('#desireGrid').innerHTML=desirePicks.map((p,i)=>`<article class="product desire-product"><div class="desire-number">0${i+1} / THE KAIA EDIT</div><div class="product-photo"><a href="#produto-${p.id}" data-product="${p.id}" aria-label="Descobrir ${esc(p.name)}"><img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="eager"></a><button class="wish" data-wish="${p.id}" aria-label="Favoritar ${esc(p.name)}">♡</button></div><span class="product-brand">${esc(p.brand.toUpperCase())}</span><h3><a href="#produto-${p.id}" data-product="${p.id}">${esc(p.name)}</a></h3><div class="desire-purchase"><span>${money(p.price)}</span><button data-quick="${p.id}" aria-label="Adicionar ${esc(p.name)} à sacola">Eu quero <span>↗</span></button></div></article>`).join('');
 counts();
 
-// Four editorial campaigns; rotate every three seconds while in view.
+// Editorial campaigns; optional welcome offer is enabled only when its image and public coupon are available.
 (()=>{
- const section=$('#inicio'),photos=all('[data-campaign-image]');
+ const section=$('#inicio'),photos=[...all('[data-campaign-image]')];
  const slides=[
   {product:desirePicks[0],headline:'O seu glow<br>começa <em>aqui.</em>',description:'Medicube PDRN Pink Collagen Gel Mask.<br>Uma pausa na rotina. Um cuidado para chamar de seu.'},
   {product:desirePicks[1],headline:'Seu momento.<br>Seu <em>ritual.</em>',description:'Biodance Bio Collagen Real Deep Mask.<br>Descubra o prazer de reservar um tempo para você.'},
@@ -986,7 +986,11 @@ counts();
  ];
  let index=0,timer=null,visible=true,userPaused=matchMedia('(prefers-reduced-motion: reduce)').matches,focused=false,touchStart=null;
  const dots=$('#campaignDots');
- dots.innerHTML=slides.map((s,i)=>`<button data-campaign-dot="${i}" aria-label="Ver campanha ${i+1}: ${esc(s.product.brand)}" aria-current="${i===0?'true':'false'}"><span></span></button>`).join('');
+ function bindDots(){
+  dots.innerHTML=slides.map((s,i)=>`<button data-campaign-dot="${i}" aria-label="Ver campanha ${i+1}: ${esc(s.welcome?'Boas-vindas':s.product.brand)}" aria-current="${i===index?'true':'false'}"><span></span></button>`).join('');
+  all('[data-campaign-dot]').forEach(b=>b.onclick=()=>manual(Number(b.dataset.campaignDot)));
+ }
+ bindDots();
  function updatePlayback(){
   clearInterval(timer);timer=null;const running=!userPaused&&!document.hidden&&visible&&!focused&&!all('dialog').some(d=>d.open);
   section.classList.toggle('carousel-running',running);
@@ -999,12 +1003,20 @@ counts();
   index=(next+slides.length)%slides.length;const s=slides[index];
   photos.forEach((im,i)=>im.classList.toggle('active',i===index));
   $('#campaignHeadline').innerHTML=s.headline;$('#campaignDescription').innerHTML=s.description;
-  $('#heroImage').src=s.product.images[0];
-  $('#heroImage').alt=s.product.name;$('#heroName').textContent=s.product.name;
-  $('#heroProduct').onclick=()=>openProduct(s.product.id);
-  $('#heroExplore').href='#produto-'+s.product.id;
-  $('#heroExplore').onclick=e=>{e.preventDefault();openProduct(s.product.id)};
-  $('#campaignLabel').textContent='0'+(index+1)+' / 04 — '+s.product.brand.toUpperCase();
+  section.classList.toggle('welcome-campaign',!!s.welcome);
+  const explore=$('#heroExplore');
+  if(s.welcome){
+   explore.innerHTML='Aproveitar agora <span>↗</span>';
+   explore.href='#colecao';explore.onclick=null;
+  }else{
+   $('#heroImage').src=s.product.images[0];
+   $('#heroImage').alt=s.product.name;$('#heroName').textContent=s.product.name;
+   $('#heroProduct').onclick=()=>openProduct(s.product.id);
+   explore.innerHTML='Conhecer o destaque <span>↗</span>';
+   explore.href='#produto-'+s.product.id;
+   explore.onclick=e=>{e.preventDefault();openProduct(s.product.id)};
+  }
+  $('#campaignLabel').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+' — '+(s.welcome?'BOAS-VINDAS':s.product.brand.toUpperCase());
   all('[data-campaign-dot]').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
  }
  function manual(next){show(next);updatePlayback()}
@@ -1019,6 +1031,18 @@ counts();
  all('dialog').forEach(d=>new MutationObserver(updatePlayback).observe(d,{attributes:true,attributeFilter:['open']}));
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updatePlayback()},{threshold:.15}).observe(section);
  show(0);updatePlayback();
+ const welcome=KAIA_COUPONS.find(c=>c.code==='BEMVINDO10'&&c.percent===10&&couponToday()>=c.starts&&couponToday()<=c.expires);
+ if(welcome){
+  const photo=new Image();photo.alt='';photo.decoding='async';photo.dataset.welcomeCampaign='true';
+  photo.onload=()=>{
+   const wasFirst=index===0;
+   photos.unshift(photo);section.querySelector('.campaign-backgrounds').prepend(photo);
+   slides.unshift({welcome:true,headline:'Sua rotina.<br>Mais <em>Glow.</em>',description:'<span class="welcome-offer">10% OFF</span><span class="welcome-coupon">Use o cupom <strong>BEMVINDO10</strong></span><span class="welcome-caption">Um carinho para começar seu ritual.</span>'});
+   if(!wasFirst)index++;
+   bindDots();show(wasFirst?0:index);updatePlayback();
+  };
+  photo.src='assets/kaia-welcome-model.webp';
+ }
 })();
 
 const reelPlayButton=document.querySelector('.kg-reel-play');
