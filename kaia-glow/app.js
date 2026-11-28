@@ -1016,7 +1016,20 @@ counts();
   const explore=$('#heroExplore');
   if(s.welcome){
    explore.innerHTML='Aproveitar agora <span>↗</span>';
-   explore.href='#colecao';explore.onclick=null;
+   explore.href='#colecao';
+   explore.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const collection=$('#colecao');
+    if(!collection)return;
+    event.preventDefault();
+    if(location.hash!=='#colecao')history.pushState(history.state,'','#colecao');
+    const title=$('#collectionTitle');
+    if(title){
+     title.tabIndex=-1;
+     title.focus({preventScroll:true});
+    }
+    collection.scrollIntoView({behavior:'instant',block:'start'});
+   };
   }else{
    $('#heroImage').src=s.product.images[0];
    $('#heroImage').alt=s.product.name;$('#heroName').textContent=s.product.name;
@@ -1029,6 +1042,9 @@ counts();
   all('[data-campaign-dot]').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
  }
  function manual(next){show(next);updatePlayback()}
+ $('#heroExplore').addEventListener('pointerdown',event=>{
+  if(event.isPrimary&&event.button===0)event.currentTarget.focus({preventScroll:true});
+ });
  $('#campaignPrevious').onclick=()=>manual(index-1);$('#campaignNext').onclick=()=>manual(index+1);
  all('[data-campaign-dot]').forEach(b=>b.onclick=()=>manual(Number(b.dataset.campaignDot)));
  $('#campaignPause').onclick=()=>{userPaused=!userPaused;if(!userPaused)focused=false;updatePlayback()};
