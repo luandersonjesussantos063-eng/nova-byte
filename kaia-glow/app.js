@@ -984,6 +984,15 @@ counts();
   {product:desirePicks[2],headline:'Um cuidado.<br>Só <em>seu.</em>',description:'Celimax Retinal Shot Tightening Booster.<br>Conheça de perto um novo passo no seu ritual.'},
   {product:desirePicks[3],headline:'Uma pausa.<br>Mais <em>você.</em>',description:'SKIN1004 Madagascar Centella Boosting Toner.<br>Uma nova descoberta para os seus momentos de cuidado.'}
  ];
+ const welcomePhoto=section.querySelector('[data-welcome-campaign]');
+ const today=couponToday();
+ const welcome=KAIA_COUPONS.some(c=>c.code==='BEMVINDO10'&&c.percent===10&&today>=c.starts&&today<=c.expires);
+ if(welcome&&welcomePhoto&&(!welcomePhoto.complete||welcomePhoto.naturalWidth>0)){
+  photos.unshift(welcomePhoto);
+  slides.unshift({welcome:true,headline:'Sua rotina.<br>Mais <em>Glow.</em>',description:'<span class="welcome-offer">10% OFF</span><span class="welcome-coupon">Use o cupom <strong>BEMVINDO10</strong></span><span class="welcome-caption">Um carinho para começar seu ritual.</span>'});
+ }else{
+  welcomePhoto?.remove();
+ }
  let index=0,timer=null,visible=true,userPaused=matchMedia('(prefers-reduced-motion: reduce)').matches,focused=false,touchStart=null;
  const dots=$('#campaignDots');
  function bindDots(){
@@ -1031,18 +1040,6 @@ counts();
  all('dialog').forEach(d=>new MutationObserver(updatePlayback).observe(d,{attributes:true,attributeFilter:['open']}));
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updatePlayback()},{threshold:.15}).observe(section);
  show(0);updatePlayback();
- const welcome=KAIA_COUPONS.find(c=>c.code==='BEMVINDO10'&&c.percent===10&&couponToday()>=c.starts&&couponToday()<=c.expires);
- if(welcome){
-  const photo=new Image();photo.alt='';photo.decoding='async';photo.dataset.welcomeCampaign='true';
-  photo.onload=()=>{
-   const wasFirst=index===0;
-   photos.unshift(photo);section.querySelector('.campaign-backgrounds').prepend(photo);
-   slides.unshift({welcome:true,headline:'Sua rotina.<br>Mais <em>Glow.</em>',description:'<span class="welcome-offer">10% OFF</span><span class="welcome-coupon">Use o cupom <strong>BEMVINDO10</strong></span><span class="welcome-caption">Um carinho para começar seu ritual.</span>'});
-   if(!wasFirst)index++;
-   bindDots();show(wasFirst?0:index);updatePlayback();
-  };
-  photo.src='assets/kaia-welcome-model.webp';
- }
 })();
 
 const reelPlayButton=document.querySelector('.kg-reel-play');
