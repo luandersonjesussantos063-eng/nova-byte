@@ -644,14 +644,6 @@ function refreshShoppingHighlights(){
  });
  for(const option of $('#category').options)if(['Maquiagem','Perfumaria'].includes(option.value))
   option.hidden=!catalog.some(p=>matchesShopCategory(p,option.value));
- const today=couponToday(),c=KAIA_COUPONS.find(c=>!c.personal&&c.percent>0&&c.percent<100&&today>=c.starts&&today<=c.expires);
- const welcome=$('#kaiaWelcome');
- if(welcome){welcome.hidden=!c;if(c){
-  $('#kaiaWelcomeTitle').textContent=c.title;
-  $('#kaiaWelcomeTerms').textContent=c.condition;
-  const button=$('#kaiaWelcomeCoupon');button.textContent='Ver cupom '+c.code;
-  button.onclick=()=>openCoupons();
- }}
  const ready=catalog.filter(p=>presentation.hasPhoto(p)&&purchaseState(p)==='buy').slice(0,4);
  const section=$('#kaiaReady');if(section){section.hidden=!ready.length;
   $('#kaiaReadyGrid').innerHTML=ready.map(p=>`<article class="desire-card"><a href="#produto-${p.id}" data-product="${p.id}"><img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy"><small>${esc(p.brand)}</small><h3>${esc(p.name)}</h3></a><p class="kaia-product-brief">${esc(presentation.brief(p))}</p><strong>${money(p.price)}</strong><button type="button" class="button" data-quick="${p.id}">Adicionar à sacola</button></article>`).join('');
