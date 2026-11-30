@@ -1,25 +1,13 @@
-PACOTE NOVABYTE ATUALIZADO
+NOVABYTE - SITE PRINCIPAL
 
-O que mudou:
-- Conteúdo SEO ampliado nas páginas de rescisão, escalas, adicional noturno e periculosidade.
-- FAQ e exemplos práticos nas páginas.
-- Links internos entre ferramentas.
-- Bloco comercial com Criação de Sites e Landing Pages.
-- Botão de WhatsApp em todas as páginas.
-- WhatsApp configurado para +55 31 98377-1576.
+Este arquivo substitui as instruções antigas de atualização manual (upload de arquivos
+soltos pelo GitHub), que não se aplicam mais.
 
-COMO ATUALIZAR NO GITHUB:
-1. Abra o repositório.
-2. Faça upload destes arquivos e substitua os arquivos com o mesmo nome:
-   index.html
-   calculadora-rescisao.html
-   escala-12x36.html
-   escala-24x48.html
-   escala-24x72.html
-   escala-6x1.html
-   adicional-noturno.html
-   periculosidade.html
-   sitemap.xml
-   robots.txt
-3. Não apague CNAME, ads.txt, og-image.png nem as pastas antigas.
-4. Faça o commit.
+Como publicar:
+- O site é publicado pelo GitHub Pages a partir da raiz da branch main.
+- Faça as alterações por commit/pull request e aguarde o "pages build and deployment" terminar com sucesso.
+- Não apague CNAME, ads.txt, og-image.png nem as pastas existentes.
+
+Como validar antes de publicar:
+- Rode: node --test scripts/tests/*.test.mjs
+- Detalhes de arquitetura, identidade visual e integrações estão no README.md.
