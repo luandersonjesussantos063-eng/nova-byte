@@ -68,6 +68,7 @@ Acesso ao Web3Forms confirmado na conta novabytesolucoes@gmail.com. Formulário 
 ## Web3Forms habilitado após teste autorizado
 
 O proprietário autorizou explicitamente um único teste com nome “Teste técnico”, e-mail/destinatário novabytesolucoes@gmail.com e mensagem “Teste de funcionamento do formulário NovaByte, sem dados de clientes”. A API https://api.web3forms.com/submit respondeu HTTP 200, success=true e “Form submitted successfully!”. Nenhum segundo teste foi enviado. A conta e o destinatário já foram conferidos no painel. `contact-config.js` habilita o envio por e-mail; a confirmação visual depende de resposta positiva da API. Em falha ou timeout os dados permanecem na página e a alternativa pelo WhatsApp fica disponível. Isso confirma aceitação pelo provedor; não representa leitura ou inspeção da caixa de entrada do destinatário.
+
 ## Estado atual do contato por e-mail (conferido no código em 30/11/2026)
 
 Os trechos acima sobre FormSubmit e Web3Forms são histórico. O que `contact-config.js` e `contact-email.js` fazem hoje: o formulário envia para `https://kaia-glow.pages.dev/api/novabyte/contact`, com verificação Cloudflare Turnstile e honeypot, e o endpoint é fixado em `contact-email.js`. O código desse endpoint não está neste repositório.
