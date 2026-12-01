@@ -31,12 +31,41 @@ main{padding-top:12px}.notice{font-size:.82rem;margin:0 0 9px}
 .route-tools{margin:11px 0 0}.modes,.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 7px}
 .modes button,.controls button{min-height:42px;font-size:.83rem}
 #expected{min-height:0;margin:7px 0;font-size:.83rem}
+[hidden]{display:none!important}
+.view-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.route-summary{padding:14px 15px;border-radius:12px;background:#ffefbb;border:1px solid #f0dda0}
+.route-summary strong,.route-summary span{display:block}
+.route-summary strong{font-size:1.23rem}
+.route-summary span{color:#605328;font-size:.9rem}
+#route-list h2{font-size:1rem;color:#263d60;margin:13px 0 7px}
+.route-items{margin:0;padding:0;list-style:none;border:1px solid #dbe3ee;border-radius:13px;overflow:hidden;background:white}
+.route-items li+li{border-top:1px solid #dbe3ee}
+.route-stop{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:start;border:0;border-radius:0;width:100%;text-align:left;padding:10px;color:#10213c;background:white;font-weight:400}
+.route-stop:hover{background:#f7faff}.route-stop:focus-visible{outline-offset:-3px}
+.stop-index{display:grid;place-items:center;width:33px;min-height:32px;border-radius:7px;background:#d7f4e9;color:#215e49;font-weight:700}
+.route-copy{display:grid;gap:2px}.route-copy strong{font-size:.97rem}.route-copy small{font-size:.78rem;color:#485b76;overflow-wrap:anywhere}
+.route-time{font-size:.7rem;color:#485b76;white-space:nowrap;padding-top:2px}
 </style>
 <header><div><small>NOVABYTE · DADOS FICTÍCIOS</small><h1>Rota de teste</h1></div></header>
 <main>
 <p class="notice">Selecione o Chrome na captura e mantenha a parada inteira na tela por cinco segundos.</p>
+<div class="view-switch" aria-label="Visualização da rota">
+  <button type="button" id="show-list" aria-pressed="true">Lista da rota</button>
+  <button type="button" id="show-details" aria-pressed="false">Detalhe da parada</button>
+</div>
+<div id="route-list">
+  <div class="route-summary"><strong>Sua rota tem 4 paradas</strong><span>8 unidades no veículo</span></div>
+  <h2>Próximas paradas · Área 1</h2>
+  <ul class="route-items">
+    <li><button class="route-stop" type="button" data-stop="0"><span class="stop-index">–</span><span class="route-copy"><strong>Rua de Teste, 150</strong><small>Agência Horizonte, CEP 00000-000</small><small>Entrega 1 unidade | ETIQUETA A-01</small></span><span class="route-time">16:15–19:00</span></button></li>
+    <li><button class="route-stop" type="button" data-stop="1"><span class="stop-index">13</span><span class="route-copy"><strong>Avenida Exemplo, 260</strong><small>Papelaria Modelo, CEP 00000-000</small><small>Entrega 3 unidades | ETIQUETA A-02</small></span><span class="route-time">16:15–19:00</span></button></li>
+    <li><button class="route-stop" type="button" data-stop="2"><span class="stop-index">14</span><span class="route-copy"><strong>Rua de Ensaio, 40</strong><small>Casa 40, CEP 00000-000</small><small>Entrega 2 unidades | ETIQUETA A-03</small></span><span class="route-time">16:15–19:00</span></button></li>
+    <li><button class="route-stop" type="button" data-stop="3"><span class="stop-index">15</span><span class="route-copy"><strong>Rua de Simulação, 50</strong><small>Oficina Exemplo, CEP 00000-000</small><small>Entrega 2 unidades | ETIQUETA A-04</small></span><span class="route-time">16:15–19:00</span></button></li>
+  </ul>
+</div>
+<div id="route-detail" hidden>
 <section id="screen" aria-labelledby="stop">
-  <div class="stophead"><h2 id="stop">Parada 0</h2><small>SIMULAÇÃO</small></div>
+  <div class="stophead"><h2 id="stop" tabindex="-1">Parada 0</h2><small>SIMULAÇÃO</small></div>
   <div class="stopcard">
     <small>Próxima parada</small>
     <p id="address">Rua de Teste, 150</p>
@@ -67,6 +96,7 @@ main{padding-top:12px}.notice{font-size:.82rem;margin:0 0 9px}
 <p id="expected" aria-live="polite">Compare este formato com o modo compatível com o APK.</p>
 <button id="configure" type="button">Usar meu número de teste</button>
 </div>
+</div>
 <dialog id="phone-dialog">
 <form method="dialog" autocomplete="off">
 <label for="test-phone">Seu número com DDD</label>
@@ -82,13 +112,29 @@ const scenarios = [
   {number:12, referenceNumber:0, type:'Comercial', name:'Agência Horizonte', address:'Rua de Teste, 150', packs:1, expected:'Um registro da parada 12, sem botão de WhatsApp.'},
   {number:13, type:'Comercial', name:'Papelaria Modelo', address:'Avenida Exemplo, 260', packs:3, expected:'A parada 13 aparece separada, com três pacotes.'},
   {number:14, type:'Residencial', name:'Destino de Ensaio', address:'Rua de Ensaio, 40', packs:2, expected:'A parada 14 fica fora do painel.'},
-  {number:15, type:'Comercial', name:'Oficina Exemplo', address:'Rua de Simulacao, 50', packs:2, phone:'(00) 00000-0000', expected:'A parada 15 aparece sem botão de WhatsApp.'}
+  {number:15, type:'Comercial', name:'Oficina Exemplo', address:'Rua de Simulação, 50', packs:2, phone:'(00) 00000-0000', expected:'A parada 15 aparece sem botão de WhatsApp.'}
 ];
 const byId = id => document.getElementById(id);
 const buttons = Array.from(document.querySelectorAll('[data-case]'));
 const dialog = byId('phone-dialog');
 const input = byId('test-phone');
 const modes = Array.from(document.querySelectorAll('[data-mode]'));
+function view(list) {
+  byId('route-list').hidden = !list;
+  byId('route-detail').hidden = list;
+  byId('show-list').setAttribute('aria-pressed', String(list));
+  byId('show-details').setAttribute('aria-pressed', String(!list));
+  window.scrollTo(0,0);
+}
+byId('show-list').onclick = () => view(true);
+byId('show-details').onclick = () => view(false);
+document.querySelectorAll('[data-stop]').forEach(button => {
+  button.onclick = () => {
+    show(Number(button.dataset.stop));
+    view(false);
+    byId('stop').focus({preventScroll:true});
+  };
+});
 let mode = 'reference';
 let selected = 0;
 let testPhone = '';
