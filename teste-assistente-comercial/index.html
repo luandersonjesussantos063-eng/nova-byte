@@ -16,27 +16,57 @@ button,input{font:inherit}button{background:#fff;color:#173d79;border:1px solid 
 #expected{font-size:.92rem;color:#354c6b;min-height:2.5em;margin:9px 0}#configure{width:100%}
 dialog{width:min(90%,420px);border:1px solid #a8bbd6;border-radius:15px;padding:17px;color:#10213c}dialog::backdrop{background:#1227478a}
 form{display:grid;gap:8px}input{min-height:45px;border:1px solid #a8bbd6;border-radius:7px;padding:8px;width:100%}form p{margin:0 0 5px;color:#354c6b}
+
+:root{color-scheme:light;--accent:#215cc2;--navy:#122747}
+header{background:var(--navy);padding:12px 16px}header h1{font-size:1.2rem}
+main{padding-top:12px}.notice{font-size:.82rem;margin:0 0 9px}
+#screen{padding:0;display:grid;gap:8px;background:none;border:0;box-shadow:none}
+.stophead{display:flex;align-items:center;gap:9px;background:#ffefbb;border:1px solid #f0dda0;border-radius:12px;padding:7px 12px}
+#screen h2{font-size:1.19rem;margin:0}.stophead small{margin-left:auto;color:#584813;font-size:.72rem;font-weight:700}
+.stopcard{border:1px solid #dbe3ee;border-radius:12px;background:white;padding:8px 12px}
+.stopcard small{display:block;color:#516380;font-weight:650;font-size:.76rem}
+#screen .stopcard p{font-size:1rem;line-height:1.26;padding:3px 0;border:0;overflow-wrap:normal}
+#screen .stopcard .secondary{color:#485b76;font-size:.83rem;font-weight:500}
+#screen #kind{color:#1b4a85;font-size:.85rem}
+.route-tools{margin:11px 0 0}.modes,.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 7px}
+.modes button,.controls button{min-height:42px;font-size:.83rem}
+#expected{min-height:0;margin:7px 0;font-size:.83rem}
 </style>
 <header><div><small>NOVABYTE · DADOS FICTÍCIOS</small><h1>Rota de teste</h1></div></header>
 <main>
-<p class="notice">Ative a captura no Assistente Comercial, selecione o navegador e deixe esta parada visível por cinco segundos.</p>
+<p class="notice">Selecione o Chrome na captura e mantenha a parada inteira na tela por cinco segundos.</p>
 <section id="screen" aria-labelledby="stop">
-  <h2 id="stop">Parada 12</h2>
-  <p id="kind">Tipo de entrega: Comercial</p>
-  <p id="business">Estabelecimento: Loja Exemplo</p>
-  <p id="address">Endereço: Rua de Teste, 150</p>
-  <p id="city">Lucas do Rio Verde - MT</p>
-  <p id="packs">3 pacotes</p>
-  <p id="phone" hidden></p>
+  <div class="stophead"><h2 id="stop">Parada 0</h2><small>SIMULAÇÃO</small></div>
+  <div class="stopcard">
+    <small>Próxima parada</small>
+    <p id="address">Rua de Teste, 150</p>
+    <p class="secondary" id="city">Bairro Modelo, Lucas do Rio Verde - MT</p>
+    <p id="kind">Com horário comercial</p>
+  </div>
+  <div class="stopcard">
+    <p id="business">Agência Horizonte</p>
+    <p class="secondary" id="schedule">Segunda a sexta das 8h às 19h. Sábado das 9h às 14h.</p>
+    <p id="phone" hidden></p>
+  </div>
+  <div class="stopcard">
+    <p id="packs">1 unidade</p>
+    <p class="secondary" id="package-detail">Pacote de teste · A-01</p>
+  </div>
 </section>
+<div class="route-tools">
+<div class="modes" aria-label="Formato da tela">
+  <button type="button" data-mode="reference" aria-pressed="true">Formato do print</button>
+  <button type="button" data-mode="compatible" aria-pressed="false">Compatível com o APK</button>
+</div>
 <div class="controls" aria-label="Cenários de teste">
   <button type="button" data-case="0" aria-pressed="true">Loja de teste</button>
   <button type="button" data-case="1" aria-pressed="false">Segunda loja</button>
   <button type="button" data-case="2" aria-pressed="false">Residencial</button>
   <button type="button" data-case="3" aria-pressed="false">Telefone inválido</button>
 </div>
-<p id="expected" aria-live="polite">Esperado: um registro da parada 12, sem botão de WhatsApp.</p>
+<p id="expected" aria-live="polite">Compare este formato com o modo compatível com o APK.</p>
 <button id="configure" type="button">Usar meu número de teste</button>
+</div>
 <dialog id="phone-dialog">
 <form method="dialog" autocomplete="off">
 <label for="test-phone">Seu número com DDD</label>
@@ -49,8 +79,8 @@ form{display:grid;gap:8px}input{min-height:45px;border:1px solid #a8bbd6;border-
 </main>
 <script>
 const scenarios = [
-  {number:12, type:'Comercial', name:'Loja Exemplo', address:'Rua de Teste, 150', packs:3, expected:'Um registro da parada 12, sem botão de WhatsApp.'},
-  {number:13, type:'Comercial', name:'Papelaria Modelo', address:'Avenida Exemplo, 260', packs:1, expected:'A parada 13 aparece separada, com a mensagem no singular.'},
+  {number:12, referenceNumber:0, type:'Comercial', name:'Agência Horizonte', address:'Rua de Teste, 150', packs:1, expected:'Um registro da parada 12, sem botão de WhatsApp.'},
+  {number:13, type:'Comercial', name:'Papelaria Modelo', address:'Avenida Exemplo, 260', packs:3, expected:'A parada 13 aparece separada, com três pacotes.'},
   {number:14, type:'Residencial', name:'Destino de Ensaio', address:'Rua de Ensaio, 40', packs:2, expected:'A parada 14 fica fora do painel.'},
   {number:15, type:'Comercial', name:'Oficina Exemplo', address:'Rua de Simulacao, 50', packs:2, phone:'(00) 00000-0000', expected:'A parada 15 aparece sem botão de WhatsApp.'}
 ];
@@ -58,22 +88,35 @@ const byId = id => document.getElementById(id);
 const buttons = Array.from(document.querySelectorAll('[data-case]'));
 const dialog = byId('phone-dialog');
 const input = byId('test-phone');
+const modes = Array.from(document.querySelectorAll('[data-mode]'));
+let mode = 'reference';
+let selected = 0;
 let testPhone = '';
 function show(index){
+  selected = index;
   const stop = scenarios[index];
-  byId('stop').textContent = 'Parada ' + stop.number;
-  byId('kind').textContent = 'Tipo de entrega: ' + stop.type;
-  byId('business').textContent = 'Estabelecimento: ' + stop.name;
-  byId('address').textContent = 'Endereço: ' + stop.address;
-  byId('packs').textContent = stop.packs + (stop.packs === 1 ? ' pacote' : ' pacotes');
+  const compatible = mode === 'compatible';
+  const commercial = stop.type === 'Comercial';
+  byId('stop').textContent = 'Parada ' + (compatible ? stop.number : stop.referenceNumber ?? stop.number);
+  byId('address').textContent = (compatible ? 'Endereço: ' : '') + stop.address;
+  byId('kind').textContent = compatible ? 'Tipo de entrega: ' + stop.type : (commercial ? 'Com horário comercial' : 'Entrega residencial');
+  byId('business').textContent = (compatible ? 'Estabelecimento: ' : '') + stop.name;
+  byId('schedule').textContent = commercial ? 'Segunda a sexta das 8h às 19h. Sábado das 9h às 14h.' : 'Sem horário informado';
+  byId('packs').textContent = stop.packs + (compatible ? (stop.packs === 1 ? ' pacote' : ' pacotes') : (stop.packs === 1 ? ' unidade' : ' unidades'));
+  byId('package-detail').textContent = 'Pacote de teste · A-0' + (index + 1);
   const phone = index === 0 ? testPhone : stop.phone;
   byId('phone').hidden = !phone;
   byId('phone').textContent = phone ? 'Telefone: ' + phone : '';
-  byId('expected').textContent = 'Esperado: ' + (index === 0 && testPhone ? 'A parada 12 ganha o botão Abrir WhatsApp. Revise o destinatário e não envie a mensagem.' : stop.expected);
+  byId('expected').textContent = compatible
+    ? 'Esperado: ' + (index === 0 && testPhone ? 'A parada 12 ganha o botão Abrir WhatsApp. Revise o destinatário e feche sem enviar.' : stop.expected)
+    : 'O APK atual pode deixar esta parada fora do painel. Use o modo compatível para testar a leitura.';
   buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)));
+  modes.forEach(button => button.setAttribute('aria-pressed', String(mode === button.dataset.mode)));
   window.scrollTo(0,0);
 }
 buttons.forEach((button,i) => button.onclick = () => show(i));
+modes.forEach(button => button.onclick = () => { mode = button.dataset.mode; show(selected); });
+show(0);
 byId('configure').onclick = () => { input.value = testPhone; dialog.showModal(); };
 byId('cancel').onclick = () => dialog.close();
 input.oninput = () => input.setCustomValidity('');
