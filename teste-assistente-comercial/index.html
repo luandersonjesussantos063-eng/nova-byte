@@ -69,17 +69,20 @@ main{padding-top:12px}.notice{font-size:.82rem;margin:0 0 9px}
   <div class="stopcard">
     <small>Próxima parada</small>
     <p id="address">Rua de Teste, 150</p>
-    <p class="secondary" id="city">Bairro Modelo, Lucas do Rio Verde - MT</p>
+    <p class="secondary" id="city">Bairro Modelo, Lucas do Rio Verde - MT, CEP</p>
+    <p class="secondary" id="postal">00000000</p>
     <p id="kind">Com horário comercial</p>
   </div>
   <div class="stopcard">
     <p id="business">Agência Horizonte</p>
+    <p class="secondary" id="complement">Sem complemento</p>
     <p class="secondary" id="schedule">Segunda a sexta das 8h às 19h. Sábado das 9h às 14h.</p>
     <p id="phone" hidden></p>
   </div>
   <div class="stopcard">
     <p id="packs">1 unidade</p>
-    <p class="secondary" id="package-detail">Pacote de teste · A-01</p>
+    <p class="secondary" id="package-detail">Ordem no veículo: MÉDIO</p>
+    <p class="secondary" id="package-label">#A-01 · Etiqueta fictícia</p>
   </div>
 </section>
 <div class="route-tools">
@@ -149,13 +152,13 @@ function show(index){
   byId('business').textContent = (compatible ? 'Estabelecimento: ' : '') + stop.name;
   byId('schedule').textContent = commercial ? 'Segunda a sexta das 8h às 19h. Sábado das 9h às 14h.' : 'Sem horário informado';
   byId('packs').textContent = stop.packs + (compatible ? (stop.packs === 1 ? ' pacote' : ' pacotes') : (stop.packs === 1 ? ' unidade' : ' unidades'));
-  byId('package-detail').textContent = 'Pacote de teste · A-0' + (index + 1);
+  byId('package-label').textContent = '#A-0' + (index + 1) + ' · Etiqueta fictícia';
   const phone = index === 0 ? testPhone : stop.phone;
   byId('phone').hidden = !phone;
   byId('phone').textContent = phone ? 'Telefone: ' + phone : '';
   byId('expected').textContent = compatible
     ? 'Esperado: ' + (index === 0 && testPhone ? 'A parada 12 ganha o botão Abrir WhatsApp. Revise o destinatário e feche sem enviar.' : stop.expected)
-    : 'O APK atual pode deixar esta parada fora do painel. Use o modo compatível para testar a leitura.';
+    : 'A versão 1.1 lê este padrão. Se ainda estiver usando a versão anterior, selecione o modo compatível.';
   buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)));
   modes.forEach(button => button.setAttribute('aria-pressed', String(mode === button.dataset.mode)));
   window.scrollTo(0,0);
