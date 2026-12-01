@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rota de teste · Assistente Comercial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f9;color:#10213c;font:16px/1.45 system-ui,sans-serif}
+header{background:#122747;color:white;padding:19px 18px}header div,main{width:min(100%,510px);margin:auto}
+header small{font-weight:700;letter-spacing:.12em;color:#a7c9ff}h1{font-size:1.62rem;margin:.25rem 0 0;line-height:1.18}
+main{padding:16px 16px 28px}.notice{margin:0 0 16px;color:#354c6b}
+section{background:#fff;border:1px solid #ced8e9;border-radius:17px;padding:16px;box-shadow:0 5px 18px #17366b0d}
+#screen h2{color:#10213c;font-size:1.65rem;margin:0 0 10px}#screen p{font-size:clamp(1.04rem,4.45vw,1.26rem);font-weight:630;margin:0;padding:7px 0;overflow-wrap:anywhere}
+#screen p+p{border-top:1px solid #e5eaf1}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 8px}
+button,input{font:inherit}button{background:#fff;color:#173d79;border:1px solid #a8bbd6;border-radius:9px;min-height:46px;padding:7px 9px;font-weight:650;cursor:pointer}button[aria-pressed=true],form button{background:#1a4ca0;color:white;border-color:#1a4ca0}button:focus-visible,input:focus-visible{outline:3px solid #3670d0;outline-offset:2px}
+#expected{font-size:.92rem;color:#354c6b;min-height:2.5em;margin:9px 0}#configure{width:100%}
+dialog{width:min(90%,420px);border:1px solid #a8bbd6;border-radius:15px;padding:17px;color:#10213c}dialog::backdrop{background:#1227478a}
+form{display:grid;gap:8px}input{min-height:45px;border:1px solid #a8bbd6;border-radius:7px;padding:8px;width:100%}form p{margin:0 0 5px;color:#354c6b}
+</style>
+<header><div><small>NOVABYTE · DADOS FICTÍCIOS</small><h1>Rota de teste</h1></div></header>
+<main>
+<p class="notice">Ative a captura no Assistente Comercial, selecione o navegador e deixe esta parada visível por cinco segundos.</p>
+<section id="screen" aria-labelledby="stop">
+  <h2 id="stop">Parada 12</h2>
+  <p id="kind">Tipo de entrega: Comercial</p>
+  <p id="business">Estabelecimento: Loja Exemplo</p>
+  <p id="address">Endereço: Rua de Teste, 150</p>
+  <p id="city">Lucas do Rio Verde - MT</p>
+  <p id="packs">3 pacotes</p>
+  <p id="phone" hidden></p>
+</section>
+<div class="controls" aria-label="Cenários de teste">
+  <button type="button" data-case="0" aria-pressed="true">Loja de teste</button>
+  <button type="button" data-case="1" aria-pressed="false">Segunda loja</button>
+  <button type="button" data-case="2" aria-pressed="false">Residencial</button>
+  <button type="button" data-case="3" aria-pressed="false">Telefone inválido</button>
+</div>
+<p id="expected" aria-live="polite">Esperado: um registro da parada 12, sem botão de WhatsApp.</p>
+<button id="configure" type="button">Usar meu número de teste</button>
+<dialog id="phone-dialog">
+<form method="dialog" autocomplete="off">
+<label for="test-phone">Seu número com DDD</label>
+<input id="test-phone" type="tel" inputmode="tel" maxlength="22" placeholder="DDD + número" required>
+<p>Use seu próprio número. Ele aparece só nesta aba e é descartado ao recarregar a página.</p>
+<button type="submit">Exibir na parada de teste</button>
+<button type="button" id="cancel">Cancelar</button>
+</form>
+</dialog>
+</main>
+<script>
+const scenarios = [
+  {number:12, type:'Comercial', name:'Loja Exemplo', address:'Rua de Teste, 150', packs:3, expected:'Um registro da parada 12, sem botão de WhatsApp.'},
+  {number:13, type:'Comercial', name:'Papelaria Modelo', address:'Avenida Exemplo, 260', packs:1, expected:'A parada 13 aparece separada, com a mensagem no singular.'},
+  {number:14, type:'Residencial', name:'Destino de Ensaio', address:'Rua de Ensaio, 40', packs:2, expected:'A parada 14 fica fora do painel.'},
+  {number:15, type:'Comercial', name:'Oficina Exemplo', address:'Rua de Simulacao, 50', packs:2, phone:'(00) 00000-0000', expected:'A parada 15 aparece sem botão de WhatsApp.'}
+];
+const byId = id => document.getElementById(id);
+const buttons = Array.from(document.querySelectorAll('[data-case]'));
+const dialog = byId('phone-dialog');
+const input = byId('test-phone');
+let testPhone = '';
+function show(index){
+  const stop = scenarios[index];
+  byId('stop').textContent = 'Parada ' + stop.number;
+  byId('kind').textContent = 'Tipo de entrega: ' + stop.type;
+  byId('business').textContent = 'Estabelecimento: ' + stop.name;
+  byId('address').textContent = 'Endereço: ' + stop.address;
+  byId('packs').textContent = stop.packs + (stop.packs === 1 ? ' pacote' : ' pacotes');
+  const phone = index === 0 ? testPhone : stop.phone;
+  byId('phone').hidden = !phone;
+  byId('phone').textContent = phone ? 'Telefone: ' + phone : '';
+  byId('expected').textContent = 'Esperado: ' + (index === 0 && testPhone ? 'A parada 12 ganha o botão Abrir WhatsApp. Revise o destinatário e não envie a mensagem.' : stop.expected);
+  buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)));
+  window.scrollTo(0,0);
+}
+buttons.forEach((button,i) => button.onclick = () => show(i));
+byId('configure').onclick = () => { input.value = testPhone; dialog.showModal(); };
+byId('cancel').onclick = () => dialog.close();
+input.oninput = () => input.setCustomValidity('');
+dialog.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const digits = input.value.replace(/\D/g,'');
+  const local = digits.length >= 12 && digits.startsWith('55') ? digits.slice(2) : digits;
+  if (!/^[1-9][1-9](?:9\d{8}|[2-5]\d{7})$/.test(local)) {
+    input.setCustomValidity('Informe um telefone brasileiro com DDD.');
+    input.reportValidity();
+    return;
+  }
+  testPhone = '+55 (' + local.slice(0,2) + ') ' + local.slice(2,-4) + '-' + local.slice(-4);
+  dialog.close();
+  show(0);
+};
+</script>
+</html>
