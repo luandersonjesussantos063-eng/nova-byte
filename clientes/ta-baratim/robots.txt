@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tabaratim.novabytesolucoes.com.br/sitemap.xml
