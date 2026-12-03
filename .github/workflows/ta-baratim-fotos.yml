@@ -1,0 +1,26 @@
+name: Importar fotos da vitrine
+on:
+  push:
+    branches: [feat/ta-baratim]
+    paths: ['.github/workflows/ta-baratim-fotos.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/ta-baratim
+      - name: Obter imagens de referencia
+        run: |
+          set -eu
+          mkdir -p clientes/ta-baratim/media
+          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://redeloja.com/arquivos/produtos/6a65c18e-947d-4565-9bfd-99d0521bb7c2/6234278e-25cc-4023-9b6a-1c7905f8bdfa.jpg?v=1774114667' -o clientes/ta-baratim/media/eudora.jpg || rm -f clientes/ta-baratim/media/eudora.jpg
+          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://down-br.img.susercontent.com/file/sg-11134201-8259b-mfwkj0n9b2tn5d' -o clientes/ta-baratim/media/taramps.jpg || rm -f clientes/ta-baratim/media/taramps.jpg
+          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://imgs.extra.com.br/1571350500/1xg.jpg?imwidth=1000' -o clientes/ta-baratim/media/iphone.jpg || rm -f clientes/ta-baratim/media/iphone.jpg
+          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://cdn.shopify.com/s/files/1/0930/6243/1086/files/FoneDeOuvidoBluetooth6.0EsportivoSemFioGanchoComLed_11.jpg?v=1756494034' -o clientes/ta-baratim/media/fone.jpg || rm -f clientes/ta-baratim/media/fone.jpg
+          git config user.name "NovaByte Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clientes/ta-baratim/media
+          if ! git diff --cached --quiet; then git commit -m "media: fotografias de referencia dos produtos"; git push origin HEAD:feat/ta-baratim; fi
