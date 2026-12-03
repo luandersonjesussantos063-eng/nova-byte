@@ -1,0 +1,25 @@
+name: Importar locucao Ta baratim
+on:
+  push:
+    branches: [feat/ta-baratim]
+    paths: ['.github/workflows/import-ta-baratim-locucao.yml']
+permissions:
+  contents: write
+jobs:
+  import-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/ta-baratim
+      - name: Importar locucao
+        run: |
+          set -euo pipefail
+          mkdir -p clientes/ta-baratim/media
+          curl --fail --location --silent --show-error 'https://resource2.heygen.ai/text_to_speech/55e41bae238849778f61e5eb6da34160/9ce5f601f9e04382bb26141d5a3f839d/id=dc1ac881dba94c6db32fef12fb107ba1.wav' -o clientes/ta-baratim/media/locucao.wav
+          test "$(wc -c < clientes/ta-baratim/media/locucao.wav)" -lt 26214400
+          git config user.name "NovaByte Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clientes/ta-baratim/media/locucao.wav
+          git commit -m "media: locucao promocional Ta baratim"
+          git push origin HEAD:feat/ta-baratim
