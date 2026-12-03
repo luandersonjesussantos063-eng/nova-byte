@@ -1,0 +1,28 @@
+name: Importar video Ta baratim
+on:
+  push:
+    branches: [feat/ta-baratim]
+    paths: ['.github/workflows/import-ta-baratim-video.yml']
+permissions:
+  contents: write
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/ta-baratim
+      - name: Importar e otimizar video publicado
+        env:
+          VIDEO_URL: 'https://files2.heygen.ai/movio/video/562936ea7f8ed761a6adb000857b84dc/eaaa75540e854b89852f57306747c59b/caption.mp4?Expires=1796870696&Signature=HQU4DdKEXklAP0llGabrF4BR4OTq4SFYtj4jLoLYDy~knuXQZ48PFLZBXOx49J-oQOKMb~iQzLUIs~B-OnDhlY4rq~xb3oX7zzp1LRfY~3z9AKlqPAAwIR-Cl4zdP3tcOVcfwMZiCD0qVUlBgKxyL62eYe6dS0gZqDuOgB56zIBdMLg68m-MNlZV~BN18Bv1qTBoddtVSzbjBHOUJhCTufYx0ney5MKupbENVnUBVdwi436O9QxDhS5RGCjZk94Rf-K81VqW2e1qeh8SRQgxm8JFB4iAxtW3q-goo9C4CT8bM0Q77HaBgUj8n-oG2cWqjaOMe2B2WtVKc18zXFekqw__&Key-Pair-Id=K3H8X2ML80PLF9'
+        run: |
+          set -euo pipefail
+          mkdir -p clientes/ta-baratim/media
+          curl --fail --location --silent --show-error "$VIDEO_URL" -o /tmp/ta-baratim-original.mp4
+          ffmpeg -hide_banner -loglevel error -i /tmp/ta-baratim-original.mp4 -vf scale=720:1280 -c:v libx264 -preset fast -crf 25 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart clientes/ta-baratim/media/convite.mp4
+          ffmpeg -hide_banner -loglevel error -ss 0.5 -i clientes/ta-baratim/media/convite.mp4 -frames:v 1 -vf scale=480:-1 -y clientes/ta-baratim/media/convite.jpg
+          git config user.name "NovaByte Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clientes/ta-baratim/media
+          git commit -m "media: video UGC Ta baratim otimizado"
+          git push origin HEAD:feat/ta-baratim
