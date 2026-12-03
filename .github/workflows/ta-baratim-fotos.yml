@@ -16,8 +16,8 @@ jobs:
         run: |
           set -eu
           mkdir -p clientes/ta-baratim/media
-          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://a-static.mlcdn.com.br/420x420/apple-iphone-15-256gb-preto-61-48mp-ios-5g/magazineluiza/238034500/4e6addf1ccb6677d0aec067be486f694.jpg' -o clientes/ta-baratim/media/iphone.jpg
-          curl --fail --location --silent --show-error --retry 1 --max-time 20 'https://assets.mlcdn.com.br/conteudoproduto/23/235627700/assets/VacuumCleaner_GT12i_FrontView_Electrolux_1000x1000.png' -o clientes/ta-baratim/media/aspirador.png
+          curl --fail --location --silent --show-error --max-time 15 'https://media.power-cdn.net/images/h-b01188b35f48b21f3c8eecba66f8eeda/products/2668237/2668237_2_1200x1200_w_g.jpg' -o clientes/ta-baratim/media/iphone.jpg || rm -f clientes/ta-baratim/media/iphone.jpg
+          curl --fail --location --silent --show-error --max-time 15 'https://assets.mlcdn.com.br/conteudoproduto/23/235627700/assets/VacuumCleaner_GT12i_FrontView_Electrolux_1000x1000.png' -o clientes/ta-baratim/media/aspirador.png || curl --fail --location --silent --show-error --max-time 15 'https://content.electrolux.com.br/brasil/electrolux/gt12i/assets/VacuumCleaner_GT12i_DustBag_Electrolux_Accessories.png' -o clientes/ta-baratim/media/aspirador.png || rm -f clientes/ta-baratim/media/aspirador.png
           git config user.name "NovaByte Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clientes/ta-baratim/media
