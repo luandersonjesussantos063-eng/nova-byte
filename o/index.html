@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Oferta | AI Integra</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#101826;color:#edf4fb;font:1rem/1.55 system-ui,sans-serif}main{max-width:36rem;margin:8vh auto;padding:0 1rem}header{font-weight:700;margin-bottom:1.25rem}article{border:1px solid #34465c;border-radius:1rem;background:#172538;padding:clamp(1rem,5vw,2rem)}h1{line-height:1.2;overflow-wrap:anywhere}p{color:#afc1d4}.action{display:inline-block;margin-top:.5rem;padding:.75rem 1rem;border-radius:.6rem;background:#62d6dc;color:#10232e;font-weight:700;text-decoration:none}[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <header>AI Integra · NovaByte</header>
+    <article aria-labelledby="title">
+      <p id="store" hidden></p>
+      <h1 id="title">Oferta</h1>
+      <p id="status" role="status">Carregando os dados da loja…</p>
+      <a id="offer" class="action" rel="sponsored" hidden>Abrir oferta na loja</a>
+      <noscript>Ative o JavaScript para consultar esta oferta.</noscript>
+    </article>
+  </main>
+  <script>
+    (async()=>{
+      const token=new URL(location.href).searchParams.get('s');
+      const title=document.getElementById('title');
+      const status=document.getElementById('status');
+      const offer=document.getElementById('offer');
+      if(!/^[a-f0-9]{14}$/.test(token||'')){status.textContent='Link da oferta indisponível.';return;}
+      const details='https://ai-integra.luandersonjesussantos063.workers.dev/l/s'+token;
+      try{
+        const response=await fetch(details,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(6000)});
+        if(response.status===404){status.textContent='Link da oferta indisponível.';return;}
+        if(!response.ok)throw new Error('offer');
+        const item=await response.json();
+        const destination=new URL(item.destination);
+        if(destination.protocol!=='https:'||destination.username||destination.password)throw new Error('destination');
+        title.textContent=item.title;
+        const store=document.getElementById('store');
+        store.textContent=item.store===destination.hostname?item.store:item.store+' · '+destination.hostname;
+        store.hidden=false;
+        status.textContent=item.notice;
+        offer.href=destination.href;
+      }catch{
+        status.textContent='Abra os detalhes da oferta para consultar a loja.';
+        offer.textContent='Abrir detalhes da oferta';
+        offer.href=details;
+      }
+      offer.hidden=false;
+    })();
+  </script>
+</body>
+</html>
