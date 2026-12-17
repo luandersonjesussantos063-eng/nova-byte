@@ -13,7 +13,7 @@
     const tall = matchMedia('(max-aspect-ratio: 1/1)');
     let set = {}, frames, pos = 0, goal = 0, drawn = '', raf = 0;
 
-    const path = i => `film/${tall.matches ? 'm' : 'd'}/${String(i).padStart(3, '0')}.webp`;
+    const path = i => `film/${tall.matches ? 'm' : 'd'}/${String(i).padStart(3, '0')}.webp?v=2`;
 
     // Primeiro o quadro atual, depois de 8 em 8, 4 em 4... o filme já responde antes de baixar tudo.
     function load() {
