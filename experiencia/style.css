@@ -56,7 +56,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius
 .wrap{max-width:1320px;margin:0 auto}
 .work .lead{margin-top:18px;max-width:52ch;color:#c9d6e8}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px;margin-top:56px}
-.job{grid-column:span 7}.job.s{grid-column:span 5}
+.job{grid-column:span 7}.job.s{grid-column:span 5}.job.w{grid-column:1/-1}.job.w .shot{height:clamp(240px,50vw,690px)}
 .job a{display:block;text-decoration:none}
 .shot{height:clamp(220px,29vw,400px);overflow:hidden;border-radius:6px;background:#132340}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -88,7 +88,7 @@ a:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius
 footer{padding:36px var(--pad);font-size:.95rem;color:#b9c8dd}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
 @media(max-width:800px){
- .job,.job.s{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:40px}.shot{height:auto;aspect-ratio:16/9}
+ .job,.job.s{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:40px}.shot,.job.w .shot{height:auto;aspect-ratio:16/9}
  .prices div{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){.steps{grid-template-columns:1fr}.btn{width:100%}}
