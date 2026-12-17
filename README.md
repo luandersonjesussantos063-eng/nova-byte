@@ -7,7 +7,8 @@ Site principal: https://novabytesolucoes.com.br/.
 - `studio.css`: layout da página principal e das páginas institucionais, responsividade e redução de movimento.
 - `brand.css` e `portal.css`: paleta azul e laranja compartilhada pelas páginas institucionais que já usam esses arquivos.
 - `home.js`: menu móvel, filtros de projetos, animações progressivas e pausa das prévias. Sem formulários de envio ou acesso a dados privados.
-- `assets/brand/novabyte-n.svg`: símbolo N geométrico azul e laranja da identidade solicitada. `assets/brand/novabyte-studio-blue-orange.jpg`: referência de ambiente enviada pelo proprietário, usada na abertura sem edição de pixels.
+- `assets/brand/novabyte-n.svg`: símbolo N geométrico azul e laranja da identidade solicitada. `assets/brand/novabyte-studio-blue-orange.jpg`: referência de ambiente enviada pelo proprietário, usada na abertura até 17/12/2026 sem edição de pixels.
+- `assets/hero/`: vídeo curto da loja e imagem de capa, abertura da home desde 17/12/2026. O vídeo completo fica em `/experiencia/`.
 - `assets/projects/`: capturas reais de telas públicas, sem dados de clientes ou sessões autenticadas.
 
 O WhatsApp mantém o número existente +55 31 98377-1576 e mensagens distintas por serviço. Instagram: https://www.instagram.com/novabyte.solucoes/.

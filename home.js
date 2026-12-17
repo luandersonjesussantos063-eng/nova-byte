@@ -23,4 +23,15 @@
   const previews=new IntersectionObserver(entries=>{for(const e of entries){const frame=e.target.querySelector('iframe');if(e.isIntersecting&&frame?.dataset.src&&!frame.src){frame.src=frame.dataset.src;frame.addEventListener('load',()=>e.target.classList.add('preview-loaded'),{once:true})}e.target.classList.toggle('preview-running',e.isIntersecting)}},{rootMargin:'150px'});
   document.querySelectorAll('.site-scroll-preview').forEach(e=>previews.observe(e));
  }else for(const frame of document.querySelectorAll('iframe[data-src]'))frame.src=frame.dataset.src;
+ // Vídeo da abertura: só baixa depois da página pronta e quando está visível. Sem movimento ou com economia de dados, fica a imagem.
+ const film=document.querySelector('.hero-film'),filmToggle=document.querySelector('.hero-film-toggle');
+ if(film&&filmToggle&&!motion.matches&&!navigator.connection?.saveData&&'IntersectionObserver' in window){
+  let stopped=false,visible=false;
+  const sync=()=>{if(visible&&!stopped&&!document.hidden){if(!film.src)film.src=film.dataset.src;film.play().catch(()=>{})}else film.pause()};
+  film.addEventListener('playing',()=>{film.classList.add('is-ready');filmToggle.hidden=false},{once:true});
+  filmToggle.addEventListener('click',()=>{stopped=!stopped;filmToggle.classList.toggle('is-paused',stopped);filmToggle.setAttribute('aria-label',stopped?'Reproduzir vídeo':'Pausar vídeo');sync()});
+  document.addEventListener('visibilitychange',sync);
+  const watch=()=>new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()},{threshold:.25}).observe(film);
+  if(document.readyState==='complete')watch();else window.addEventListener('load',watch,{once:true});
+ }
 })();
