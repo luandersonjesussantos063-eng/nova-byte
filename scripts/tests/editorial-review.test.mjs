@@ -45,6 +45,9 @@ test('navigation and guides under review do not request ads; verification identi
   const html=read(file);assert(!/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle|<ins\b[^>]*adsbygoogle/.test(html),file);
   for(const link of ['/privacidade.html','/termos.html','/politica-editorial.html'])assert(html.includes('href="'+link+'"'),file+': '+link);
  }
- assert(read('index.html').includes('name="google-adsense-account" content="ca-pub-2466231259507657"'));
+ // Desde 27/11/2026 a home comercial não leva anúncios nem a etiqueta do AdSense (ver home-redesign.test.mjs).
+ // A identificação do editor continua no ads.txt e nas páginas de conteúdo.
+ assert(!/google-adsense-account|adsbygoogle\.js/.test(read('index.html')));
+ assert(read('por-que-meu-site-nao-aparece-no-google.html').includes('name="google-adsense-account" content="ca-pub-2466231259507657"'));
  assert.match(read('ads.txt'),/^google\.com, pub-2466231259507657, DIRECT, f08c47fec0942fa0\s*$/);
 });
