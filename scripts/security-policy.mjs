@@ -2,7 +2,7 @@ import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 const root=process.cwd();
-const exclude=new Set(['.git','node_modules','dist','.openai','kaia-glow','divulga','anuncia-lucas','novaplay','supabase','assets']);
+const exclude=new Set(['.git','node_modules','dist','.openai','kaia-glow','divulga','anuncia-lucas','novaplay','sorteio','supabase','assets']);
 async function files(dir=root){let result=[];for(const f of await readdir(dir,{withFileTypes:true})){if(exclude.has(f.name))continue;const p=path.join(dir,f.name);if(f.isDirectory())result.push(...await files(p));else if(f.name.endsWith('.html'))result.push(p);}return result;}
 const hash=s=>"'sha256-"+createHash('sha256').update(s).digest('base64')+"'";
 let count=0;

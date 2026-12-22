@@ -1,0 +1,2 @@
+Leitor de texto: Tesseract.js e Tesseract.js-core 6 (Apache-2.0), https://github.com/naptha/tesseract.js
+Modelos de idioma por/eng: tessdata (Apache-2.0), https://github.com/tesseract-ocr/tessdata_best

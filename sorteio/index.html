@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/security-frame-guard.js?v=20261109"></script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Sorteio para Instagram e TikTok com resultado verificável.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Sorteio NovaByte</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1526">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1526);--ink:light-dark(#0b1526,#eef3fb);--soft:light-dark(#4b5870,#a9b8d0);--zone:light-dark(#edf2fc,#14223a);--line:light-dark(#c9d4e8,#2c3e5e);--blue:#1557d6;--link:light-dark(#1557d6,#8db4ff);--or:#ff7a1a;--bad:light-dark(#b3261e,#ff9d94);--night:#0b1526}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:28px}h3{font-size:19px}p{margin:0;max-width:68ch}
+button,.file{font:700 16px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.txt{border:0;background:none;color:var(--link);padding:8px}
+input,textarea,select{font:16px/1.4 "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:46px}input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--blue);flex:none;margin:0}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}.file:focus-within{outline:3px solid var(--or)}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+label.f{display:grid;gap:5px;font-weight:500}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stackv{display:grid;gap:16px}.soft{color:var(--soft)}.bad{color:var(--bad)}.small{font-size:14px}.code{font:500 14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--night);color:#eef3fb}header .wrap{padding-block:18px 0}
+.brand{font:800 20px/1 "Red Hat Display",sans-serif}.brand b{color:var(--or);font-weight:800}
+header h1{font-size:clamp(30px,6vw,44px);margin:18px 0 6px}header p{color:#b9c8e2}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;gap:2px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#b9c8e2;padding:12px 2px;font-size:clamp(13px,3.6vw,16px)}nav button[aria-current=step]{color:#fff;border-color:var(--or)}
+main{padding-block:28px 64px}
+.count{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:500;margin-top:14px}
+</style>
+<header><div class="wrap"><div class="brand">Nova<b>Byte</b></div><h1 id="ttl">Sorteio Instagram + TikTok</h1><p>Resultado que qualquer um pode conferir.</p>
+<div class="count" id="count"></div>
+<nav aria-label="Etapas"><button data-go="p1">Coletar</button><button data-go="p2">Conferir</button><button data-go="p3">Sortear</button><button data-go="p4">Histórico</button></nav></div></header>
+<main class="wrap">
+<p id="msg" role="status" aria-live="polite" class="small" style="min-height:22px;margin-bottom:10px;font-weight:700"></p>
+
+<style>
+.net{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}.net label{display:flex;gap:10px;align-items:center;justify-content:center;min-height:50px;font-weight:700;cursor:pointer}.net label:has(:checked){background:var(--blue);color:#fff}.net input{accent-color:var(--or)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start}
+.zone{background:var(--zone);padding:20px;border-radius:10px;display:grid;gap:14px;align-content:start}
+progress{width:100%;height:12px;accent-color:var(--or)}
+.rev{display:grid;gap:0}.rv{display:grid;grid-template-columns:22px minmax(0,1fr) 46px;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.rv img{grid-column:2/4;max-width:100%;max-height:44px;border-radius:4px;justify-self:start}.rv small{grid-column:2/4;font-size:14px}.pairin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}.x{padding:0;border:0;background:none;font-size:22px;color:var(--soft);min-width:44px}
+</style>
+<section id="p1" class="stackv" style="gap:26px">
+<h2>De qual rede são estes comentários?</h2>
+<div class="net"><label><input type="radio" name="net" id="netig" value="ig" checked>Instagram</label><label><input type="radio" name="net" id="nettt" value="tt">TikTok</label></div>
+<div class="two">
+<div class="zone"><h3>Ler prints ou gravação da tela</h3>
+<p>Grave a tela rolando os comentários devagar, com cerca de 1 segundo por trecho. Ou selecione vários prints de uma vez, repetindo o último comentário no print seguinte.</p>
+<label class="file go">Escolher prints ou vídeo<input type="file" id="media" accept="image/*,video/*" multiple></label>
+<div id="prog" hidden class="stackv" style="gap:8px"><progress id="bar" max="1" value="0"></progress><span id="progt" class="small"></span><button id="stop">Parar leitura</button></div>
+<p class="small soft">A leitura acontece neste aparelho. Suas imagens não são enviadas. Abra as respostas escondidas antes de gravar, se elas também valem.</p>
+<p class="small" id="ttnote" hidden><b>Atenção no TikTok:</b> os comentários mostram o nome de exibição, não o @. Duas pessoas podem usar o mesmo nome; na dúvida, abra o perfil e corrija para o @.</p></div>
+<div class="zone"><h3>Colar ou enviar lista</h3>
+<label class="f" for="paste">Uma linha por pessoa, comentários copiados ou CSV<textarea id="paste" rows="5" placeholder="@fulana: @amiga1 @amiga2&#10;@sicrano: @amigo3"></textarea></label>
+<div class="row"><button class="go" id="addp">Adicionar lista</button><label class="file">Abrir arquivo<input type="file" id="listf" accept=".csv,.txt,.json,text/*"></label></div>
+<p class="small soft">Amigos marcados contam como chance de quem comentou, nunca como participantes.</p></div>
+</div>
+<div id="revbox" class="stackv" hidden><h2>Revise os comentários lidos</h2><p id="revsum"></p>
+<div class="row"><button class="go" id="revadd">Adicionar marcados</button><button id="revall">Marcar todos</button><button class="txt" id="revclr">Descartar leitura</button></div><div id="rev" class="rev"></div></div>
+<div class="row"><button id="next1" class="go">Ir para a conferência</button><button class="txt" id="demo">Testar com nomes de exemplo</button></div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.pp{display:grid;grid-template-columns:22px minmax(0,1fr) 46px;gap:12px;align-items:center;border-bottom:1px solid var(--line);min-height:54px}.pp span{overflow-wrap:anywhere}.pp details{margin:2px 0 10px}.pp summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px;padding-top:4px}.tag{min-height:40px;padding:6px 12px;margin:6px 6px 0 0;font-size:14px;font-weight:500}.pp{padding-block:8px}.pp i{font-style:normal;color:var(--soft);font-size:14px;margin-left:5px}
+</style>
+<section id="p2" class="stackv" style="gap:26px" hidden>
+<h2>Confira quem participa</h2>
+<div class="zone"><h3>Quantas chances cada pessoa tem?</h3>
+<label class="opt"><input type="radio" name="rule" id="rtag"><b>Uma por amigo diferente marcado</b><span class="small soft">Para posts que dizem “comente quantas vezes quiser, marcando amigos diferentes”. Marcações repetidas contam uma vez. Quem não marcou ninguém fica de fora.</span></label>
+<label class="opt"><input type="radio" name="rule" id="rone"><b>Uma por pessoa</b><span class="small soft">Vale o mesmo comentar uma vez ou cinquenta. Só use se o post avisou.</span></label>
+<label class="f" for="own" style="max-width:360px">Perfil da loja, que não participa<input id="own" autocapitalize="none" spellcheck="false"></label></div>
+<div id="pairs" class="zone"><h3>Mesma pessoa nas duas redes?</h3><p id="pairt"></p><div class="row"><button id="allsame">Unificar todos os @ idênticos</button></div><div id="pairl"></div></div>
+<div class="stackv"><label class="f" for="q">Buscar participante<input id="q" type="search" autocomplete="off"></label>
+<p class="small soft">Marque duas ou mais contas para juntá-las como uma única pessoa. Só faça isso com confirmação dela.</p>
+<div class="row"><button id="join" disabled>Unificar marcadas</button><button id="undo" disabled>Desfazer</button><button class="txt bad" id="wipe">Limpar tudo</button></div>
+<p id="peoplet" class="small soft"></p><div id="people"></div></div>
+<button id="next2" class="go" style="justify-self:start">Ir para o sorteio</button>
+</section>
+
+<style>
+#stage{background:var(--night);color:#eef3fb;border-radius:14px;padding:26px 16px;display:grid;justify-items:center;gap:16px;text-align:center;overflow:auto}#stage:fullscreen{border-radius:0;align-content:center}
+#stage h2{font-size:clamp(24px,5vw,40px)}.wheel{position:relative;width:min(100%,520px,62vh);aspect-ratio:1}.wheel canvas{width:100%;height:100%;display:block;will-change:transform}.wheel::after{content:"";position:absolute;left:50%;top:-6px;translate:-50% 0;border:15px solid transparent;border-top:30px solid #fff;border-bottom:0;filter:drop-shadow(0 2px 2px #0008)}
+.hub{position:absolute;inset:38%;border-radius:50%;background:var(--night);display:grid;place-items:center;font:800 clamp(12px,3.4vw,18px)/1 "Red Hat Display",sans-serif;box-shadow:0 0 0 5px #fff}.hub b{color:var(--or);font-weight:800}
+#now{font:800 clamp(26px,7vw,52px)/1.1 "Red Hat Display",sans-serif;min-height:1.2em;overflow-wrap:anywhere}#now.won{color:#ffb27a}#stage button{background:none;color:#fff;border-color:#4b6595}#stage #spin{background:var(--or);border-color:var(--or);color:var(--night);font-size:20px;min-height:58px;padding-inline:32px}
+#wins{list-style:none;padding:0;margin:0;display:grid;gap:8px;width:min(100%,560px);text-align:left}#wins li{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;border-top:1px solid #33486e;padding-top:8px}#stage .code{color:#b9c8e2;max-width:60ch}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;cursor:pointer;align-items:start}.opt span{grid-column:2}
+.lot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+</style>
+<section id="p3" class="stackv" style="gap:26px" hidden>
+<div id="setup" class="stackv" style="gap:26px"><h2>Prepare o sorteio</h2>
+<div class="two"><label class="f" for="name">Nome do sorteio<input id="name" maxlength="70"></label><label class="f" for="prize">Prêmio<input id="prize" maxlength="90"></label><label class="f" for="subs">Quantos suplentes<input id="subs" type="number" inputmode="numeric" min="0" max="20" value="2"></label></div>
+<p id="block" class="bad" style="font-weight:700"></p><button id="lock" class="go" style="justify-self:start">Fechar a lista</button></div>
+<div id="locked" class="stackv" style="gap:22px" hidden>
+<div class="zone"><h3>Lista fechada com <span id="ln"></span></h3><p>Publique este código antes de sortear. Se alguém incluir, tirar ou mudar um nome depois, o código muda.</p><p class="code" id="hash"></p><div class="row"><button id="cpc">Copiar código</button><button id="dll">Baixar lista</button><button class="txt" id="reopen">Reabrir lista</button></div></div>
+<div class="zone" id="modebox"><h3>De onde vem o número que decide</h3>
+<label class="opt"><input type="radio" name="mode" id="mlf" value="lf" checked><b>Loteria Federal</b><span class="small soft">Os cinco prêmios de uma extração futura decidem. Nem você consegue influenciar ou repetir até dar outro nome.</span></label>
+<label class="opt"><input type="radio" name="mode" id="mrand" value="rand"><b>Aleatório ao vivo</b><span class="small soft">O aparelho gera o número na hora. Serve bem com público assistindo, pois a prova de que houve um único giro é a transmissão.</span></label>
+<div id="lot" class="stackv" style="gap:12px"><div class="lot"><label class="f" for="conc">Concurso<input id="conc" inputmode="numeric" maxlength="6"></label><label class="f" for="cdate">Data da extração<input id="cdate" type="date"></label></div><div class="lot" id="lots"></div></div></div>
+<div id="stage"><h2 id="stt"></h2><p id="stp"></p><div class="wheel"><canvas id="cv" width="1200" height="1200" role="img" aria-label="Roleta com todos os participantes"></canvas><div class="hub"><span>Nova<b>Byte</b></span></div></div><div id="now" aria-live="polite"></div><button id="spin">Girar</button><ol id="wins"></ol><p class="code small" id="sth"></p><button id="full">Tela cheia</button></div>
+<div class="row" id="after" hidden><button class="go" id="dlr">Baixar comprovante</button><button id="cpr">Copiar resultado</button><button id="newd">Novo sorteio</button></div>
+<p class="small soft">Para ter o vídeo, ligue a gravação de tela do celular antes de girar.</p></div>
+</section>
+
+<style>.hist article{border-bottom:1px solid var(--line);padding:16px 0;display:grid;gap:6px}</style>
+<section id="p4" class="stackv" style="gap:26px" hidden>
+<h2>Sorteios realizados</h2><p class="soft">O histórico fica só neste navegador. Baixe o comprovante de cada sorteio para não perder o registro.</p><div id="hist" class="hist"></div>
+<div class="zone"><h3>Conferir um comprovante</h3><p>Abra o arquivo baixado: a página refaz as contas e diz se o ganhador bate com a lista.</p><label class="file" style="justify-self:start">Abrir comprovante<input type="file" id="chk" accept=".json,application/json"></label><p id="chkr" style="font-weight:700" role="status"></p></div>
+<details><summary style="cursor:pointer;font-weight:700;min-height:44px">Como o ganhador é calculado</summary><div class="stackv" style="gap:8px"><p>1. A lista é ordenada, numerada e transformada em um código SHA-256.</p><p>2. Para cada posição, a página calcula SHA-256 de “código|número decisivo|posição”.</p><p>3. O resto da divisão desse valor pelo total de chances ainda na roleta aponta a chance sorteada. Quem já saiu perde todas as outras chances, então os suplentes são sempre outras pessoas.</p><p>A roleta mostra esse cálculo de forma visual: cada chance é uma fatia, todas do mesmo tamanho.</p></div></details>
+</section>
+</main>
+<script src="core.js?v=20261222"></script><script src="app.js?v=20261222"></script>
+</body></html>
