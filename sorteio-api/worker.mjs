@@ -58,7 +58,7 @@ export default {
     if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') || 'x' })).success) return sai({ erro: 'Muitas consultas seguidas.' }, 429);
     try {
       if (!env.IG_TOKEN) return sai({ conectado: false, erro: 'Falta conectar a conta do Instagram.' }, url.pathname === '/status' ? 200 : 503);
-      if (url.pathname === '/status') { const c = await conta(env); return sai({ conectado: true, conta: c.username }); }
+      if (url.pathname === '/status') { const c = await conta(env); if (!doInstagram(env)) { const p = await meta(env, 'me/permissions', {}).catch(() => null); if (p && !(p.data || []).some(x => x.permission === 'instagram_manage_comments' && x.status === 'granted')) throw new Falha(503, 'Conectado a @' + c.username + ', mas o token está sem a permissão instagram_manage_comments. Gere outro token com ela marcada.'); } return sai({ conectado: true, conta: c.username }); }
       if (url.pathname !== '/comentarios') return sai({ erro: 'Não encontrado.' }, 404);
       const q = url.searchParams, codigo = q.get('post') || '', midia = q.get('midia') || '', after = q.get('after') || '';
       if (after.length > 2000 || !/^[\w+=/.-]*$/.test(after) || (midia ? !/^\d{5,30}$/.test(midia) : !/^[\w-]{5,40}$/.test(codigo))) return sai({ erro: 'Link do post inválido.' }, 400);
