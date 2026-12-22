@@ -33,8 +33,15 @@ async function conta(env) {
     try { const r = await meta(env, caminho, { fields, limit: '100' }); vazio = true; for (const x of r.data || []) { const a = x.instagram_business_account || x; if (a.username) achadas.push({ id: String(a.id), username: String(a.username) }); } } catch (e) { erro = e; }
     const certa = achadas.find(a => a.username.toLowerCase() === PERFIL); if (certa) return certa;
   }
+  // sem lista de contas: vê no próprio token quais contas do Instagram foram liberadas
+  const info = (await meta(env, 'debug_token', { input_token: env.IG_TOKEN.trim() }).catch(() => ({}))).data || {}, ids = new Set();
+  for (const g of info.granular_scopes || []) if (/^instagram_/.test(g.scope)) for (const id of g.target_ids || []) ids.add(String(id));
+  for (const id of [...ids].slice(0, 15)) {
+    const a = await meta(env, id, { fields: 'id,username' }).catch(() => null); if (!a?.username) continue;
+    achadas.push({ id: String(a.id), username: String(a.username) }); if (a.username.toLowerCase() === PERFIL) return achadas[achadas.length - 1];
+  }
   if (!vazio && erro) throw erro;
-  throw new Falha(503, 'O token é válido, mas não dá acesso ao Instagram @' + PERFIL + '. ' + (achadas.length ? 'Contas liberadas: ' + achadas.map(a => '@' + a.username).join(', ') + '.' : 'Nenhuma conta do Instagram foi liberada.'));
+  throw new Falha(503, 'O token é válido, mas não dá acesso ao Instagram @' + PERFIL + '. ' + (achadas.length ? 'Contas liberadas: ' + achadas.map(a => '@' + a.username).join(', ') + '.' : 'Nenhuma conta do Instagram foi liberada.') + ' Tipo: ' + (info.type || 'não informado') + '. Permissões: ' + ((info.scopes || []).join(', ') || 'não informadas') + '.');
 }
 async function acharPost(env, codigo) {
   const c = await conta(env); let after = '';
