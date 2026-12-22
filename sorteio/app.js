@@ -83,6 +83,51 @@ $('demo').onclick = () => {
   say('Exemplo carregado. Limpe a lista na etapa Conferir antes do sorteio real.');
 };
 
+/* ---------- busca pela API oficial do Instagram ---------- */
+const API = 'https://sorteio-comentarios.luandersonjesussantos063.workers.dev';
+let igOn = false;
+async function pede(path) {
+  for (let i = 0; ; i++) {
+    let r, b; try { r = await fetch(API + path); b = await r.json(); } catch { if (i < 3) { await new Promise(k => setTimeout(k, 2000)); continue; } throw Error('Sem resposta do conector. Verifique a internet.'); }
+    if (r.ok) return b;
+    if (r.status === 429 && i < 12 && igOn !== 'stop') { $('igst').textContent = 'O Instagram pediu uma pausa. Continuo em 30 segundos.'; await new Promise(k => setTimeout(k, 30000)); continue; }
+    throw Error(b.erro || 'Falha na busca.');
+  }
+}
+if (window.claude) $('igbox').hidden = true;
+else pede('/status').then(s => { $('igst').textContent = s.conectado ? `Conectado a @${s.conta}` : 'Ainda não conectado. Falta o token do Instagram.'; $('igget').disabled = !s.conectado; }).catch(e => { $('igst').textContent = e.message; });
+const igSync = () => { if (!window.claude) $('igbox').hidden = net() !== 'ig'; };
+$('netig').addEventListener('change', igSync); $('nettt').addEventListener('change', igSync);
+$('igstop').onclick = () => { igOn = 'stop'; };
+$('igget').onclick = async () => {
+  if (igOn || guard()) return;
+  const code = /instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/.exec($('iglink').value)?.[1];
+  if (!code) return say('Use o link que começa com instagram.com/p/ ou instagram.com/reel/. Links de “share” não funcionam: abra o post e copie o endereço.', true);
+  igOn = true; $('igget').disabled = true; $('igstop').hidden = $('igbar').hidden = false; $('igbar').value = 0; say('');
+  const all = new Map(), withRep = $('igrep').checked; let midia = '', total = null, after = '', nr = 0, more = 0, done = false;
+  try {
+    do {
+      const r = await pede('/comentarios?' + new URLSearchParams(midia ? { midia, after } : { post: code }));
+      midia = r.midia; total ??= r.total; const seen = all.size;
+      for (const c of r.itens) { all.set(c.id, c); nr += c.r.length; if (c.rm) more++; if (withRep) for (const x of c.r) all.set(x.id, x); }
+      const n = all.size + (withRep ? 0 : nr); $('igst').textContent = `${n}${total ? ' de ' + total : ''} comentários lidos`; if (total) $('igbar').value = Math.min(1, n / total);
+      if (r.proximo && (r.proximo === after || (r.itens.length && all.size === seen))) break;
+      after = r.proximo; if (!after) done = true;
+    } while (after && igOn !== 'stop');
+    const by = new Map(); let blank = 0;
+    for (const c of all.values()) { if (!c.u) { blank++; continue; } if (!by.has(c.u)) by.set(c.u, { h: c.u, tags: [] }); by.get(c.u).tags.push(...Core.mentions(c.t)); }
+    const n = all.size + (withRep ? 0 : nr), warn = [];
+    if (!done) warn.push('A busca não chegou ao fim.');
+    if (blank) warn.push(`${blank} vieram sem o nome de quem comentou.`);
+    if (total && n < total * .97) warn.push(`Faltam ${total - n} do total informado pelo Instagram.`);
+    if (withRep && more) warn.push(`${more} comentários têm mais de 50 respostas.`);
+    if (!by.size) throw Error('Nenhum comentário com nome foi recebido. Confira a permissão de comentários no app da Meta.');
+    mark(); const t = add([...by.values()], 'ig');
+    say(`${t} Li ${n}${total ? ` de ${total}` : ''} comentários.${warn.length ? ' Atenção: ' + warn.join(' ') + ' Não feche a lista antes de resolver.' : ''}`, warn.length > 0);
+  } catch (e) { say(e.message, true); }
+  igOn = false; $('igget').disabled = false; $('igstop').hidden = $('igbar').hidden = true;
+};
+
 /* ---------- leitura de imagens e vídeo ---------- */
 let worker = null, namer = null, missed = 0;
 async function getWorker() {

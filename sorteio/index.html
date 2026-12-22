@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://sorteio-comentarios.luandersonjesussantos063.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/security-frame-guard.js?v=20261109"></script>
 <meta name="robots" content="noindex,nofollow">
@@ -49,6 +49,11 @@ progress{width:100%;height:12px;accent-color:var(--or)}
 <section id="p1" class="stackv" style="gap:26px">
 <h2>De qual rede são estes comentários?</h2>
 <div class="net"><label><input type="radio" name="net" id="netig" value="ig" checked>Instagram</label><label><input type="radio" name="net" id="nettt" value="tt">TikTok</label></div>
+<div class="zone" id="igbox"><h3>Buscar direto do Instagram</h3>
+<label class="f" for="iglink">Link do post<input id="iglink" type="url" inputmode="url" autocapitalize="none" value="https://www.instagram.com/p/Dg2z2gQIALq/"></label>
+<label class="opt"><input type="checkbox" id="igrep"><b>Contar também as respostas</b><span class="small soft">Marque só se amigos marcados dentro de respostas também valem.</span></label>
+<div class="row"><button class="go" id="igget">Buscar comentários</button><button id="igstop" hidden>Parar</button><span id="igst" class="small soft" role="status"></span></div>
+<progress id="igbar" max="1" value="0" hidden></progress></div>
 <div class="two">
 <div class="zone"><h3>Ler prints ou gravação da tela</h3>
 <p>Grave a tela rolando os comentários devagar, com cerca de 1 segundo por trecho. Ou selecione vários prints de uma vez, repetindo o último comentário no print seguinte.</p>
@@ -115,5 +120,5 @@ progress{width:100%;height:12px;accent-color:var(--or)}
 <details><summary style="cursor:pointer;font-weight:700;min-height:44px">Como o ganhador é calculado</summary><div class="stackv" style="gap:8px"><p>1. A lista é ordenada, numerada e transformada em um código SHA-256.</p><p>2. Para cada posição, a página calcula SHA-256 de “código|número decisivo|posição”.</p><p>3. O resto da divisão desse valor pelo total de chances ainda na roleta aponta a chance sorteada. Quem já saiu perde todas as outras chances, então os suplentes são sempre outras pessoas.</p><p>A roleta mostra esse cálculo de forma visual: cada chance é uma fatia, todas do mesmo tamanho.</p></div></details>
 </section>
 </main>
-<script src="core.js?v=20261222"></script><script src="app.js?v=20261222"></script>
+<script src="core.js?v=20261222b"></script><script src="app.js?v=20261222b"></script>
 </body></html>
