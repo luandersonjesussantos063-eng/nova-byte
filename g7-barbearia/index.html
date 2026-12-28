@@ -109,7 +109,7 @@ const pickB=t=>(D.b?[S.team.find(x=>x.id===D.b)]:S.team).find(b=>b&&b.on&&free(b
 let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
 const slots=(date,d,f)=>{const h=open(date),o=[];if(h&&d)for(let t=h[0];t+d<=h[1];t+=30)if(f(t))o.push(t);return o};
 const when=a=>dl(a.date)+' às '+H(a.t),early=a=>dt(a.date).setHours(0,a.t,0,0)-Date.now()>=S.lim*36e5;
-const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('G7 Barbearia, R. João Goulart, Parque das Américas, Lucas do Rio Verde - MT'),ADR='R. João Goulart, Parque das Américas, Lucas do Rio Verde, MT';
+const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('G7 Barbearia, R. João Goulart, 2445, Parque das Américas, Lucas do Rio Verde - MT'),ADR='R. João Goulart, 2445, Parque das Américas, Lucas do Rio Verde, MT';
 const days=()=>Array.from({length:14},(_,i)=>add(today(),i)),avail=(date,b=D.b,d=dur(),ig=D.re)=>slots(date,d,t=>S.team.some(x=>x.on&&(!b||x.id===b)&&free(x.id,date,t,d,ig)));
 const gcal=a=>{const f=m=>a.date.replace(/-/g,'')+'T'+H(m).replace(':','')+'00';return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(a.sv+' na G7 Barbearia')+'&dates='+f(a.t)+'/'+f(a.t+a.d)+'&ctz=America/Cuiaba&location='+encodeURIComponent(ADR)};
 const isUp=a=>a.st==='ok'&&(a.date>today()||a.date===today()&&a.t+a.d>nowM()),mineL=()=>S.apps.filter(a=>S.mine.includes(a.id)||S.me.sid&&a.sub===S.me.sid),ups=()=>mineL().filter(isUp).sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t);
