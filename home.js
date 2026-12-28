@@ -12,6 +12,7 @@
  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
   const filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
   for(const card of cards)card.hidden=filter!=='all'&&card.dataset.category!==filter;
+  for(const group of document.querySelectorAll('[data-project-group]'))group.hidden=!group.querySelector('.project-card[data-category]:not([hidden])');
   const count=cards.filter(c=>!c.hidden).length;const label=document.getElementById('project-count');if(label)label.textContent=`${count} ${count===1?'projeto apresentado':'projetos apresentados'}`;
  }));
  const motion=window.matchMedia('(prefers-reduced-motion:reduce)'),pause=document.querySelector('.preview-motion');let userPaused=false;

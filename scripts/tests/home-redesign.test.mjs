@@ -4,9 +4,9 @@ test('home retains business identity, integrations and honest conversion paths',
  assert(!/\bNova[\s-]+Byte\b/i.test(html),'marca deve aparecer sempre como NovaByte');
  assert.equal((home.match(/<h1\b/g)||[]).length,1);assert.equal((html.match(/class="service-card /g)||[]).length,7);const projectCardsHome=(home.match(/class="project-card /g)||[]).length;
  const projectCardsPortfolio=(fs.readFileSync('projetos/index.html','utf8').match(/class="project-card /g)||[]).length;
- assert.equal(projectCardsHome,2,'vitrine inicial deve destacar dois cases');
- assert.equal(projectCardsPortfolio,12,'portfólio completo deve apresentar doze projetos');
- assert.equal((html.match(/class="project-card /g)||[]).length,projectCardsHome+projectCardsPortfolio);assert(!html.includes('digopetiscaria.com.br'));for(const name of ['Kaia Glow','W Prime Elétrica','Anuncia Lucas','NovaByte Studio','VITA ITALIA','Morada Imobiliária','NovaByte Divulga','NovaByte Frelas','NovaByte Prospect','W Elétrica'])assert(html.includes(name),name);
+ assert.equal(projectCardsHome,4,'vitrine inicial destaca Kaia Glow, Pacífica Hair, W Prime Elétrica e Giro');
+ assert.equal(projectCardsPortfolio,11,'portfólio sem Frelas e Prospect apresenta onze projetos');
+ assert.equal((html.match(/class="project-card /g)||[]).length,projectCardsHome+projectCardsPortfolio);assert(!html.includes('digopetiscaria.com.br'));for(const name of ['Kaia Glow','W Prime Elétrica','Anuncia Lucas','NovaByte Studio','VITA ITALIA','Morada Imobiliária','NovaByte Divulga','W Elétrica','Pacífica Hair','Giro','LisiDiferi'])assert(html.includes(name),name);for(const name of ['NovaByte Frelas','NovaByte Prospect'])assert(!html.includes(name),name+' saiu da vitrine');
  const portfolio=fs.readFileSync('projetos/index.html','utf8');
  for(const link of ['https://usekaiaglow.com.br/','/imobiliaria/','/divulga/'])assert(portfolio.includes(link),link);
  for (const page of [portfolio]) {
@@ -19,7 +19,7 @@ test('home retains business identity, integrations and honest conversion paths',
    assert.equal(matches.length, 1, name);
    assert(matches[0].includes(`data-category="${category}"`), name);
    assert(matches[0].includes(`href="${url}"`), name);
-   assert(matches[0].includes('Projeto concluído'), name);
+   assert(matches[0].includes('Projeto de cliente'), name);
   }
  }
  for (const name of ['VITA ITALIA', 'Morada Imobiliária']) {
@@ -27,7 +27,7 @@ test('home retains business identity, integrations and honest conversion paths',
  }
  assert(portfolio.includes('imóveis, imagens e valores ilustrativos'),'demonstrativo imobiliário identificado');
  assert(portfolio.includes('acesso não público'),'sistemas internos protegidos');
- for(const phrase of ['Lojas virtuais e sistemas de gestão','sob medida para seu negócio.','Lucas do Rio Verde','todo o Brasil','Design e identidade visual','Edição de vídeos','Marketing e conteúdo digital'])assert(html.includes(phrase),phrase);
+ for(const phrase of ['Sites, lojas virtuais e sistemas para sua empresa','vender mais e trabalhar com menos planilha.','Lucas do Rio Verde','todo o Brasil','Design e identidade visual','Edição de vídeos','Marketing e conteúdo digital'])assert(html.includes(phrase),phrase);
  for(const tag of ['G-T7CCH2S8J7','G-XSB3WYJZ71','/analytics-prep.js','/portal-privacy.js','https://www.instagram.com/novabyte.solucoes/'])assert(html.includes(tag),tag);
  const serviceLinks=[...html.matchAll(/class="service-cta" href="([^"]+)"/g)].map(m=>new URL(m[1]));assert.equal(serviceLinks.length,7);assert.equal(new Set(serviceLinks.map(u=>u.searchParams.get('text'))).size,7);for(const url of serviceLinks)assert.equal(url.hostname,'wa.me');
 });

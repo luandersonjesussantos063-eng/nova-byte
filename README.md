@@ -75,3 +75,28 @@ O proprietário autorizou explicitamente um único teste com nome “Teste técn
 Os trechos acima sobre FormSubmit e Web3Forms são histórico. O que `contact-config.js` e `contact-email.js` fazem hoje: o formulário envia para `https://kaia-glow.pages.dev/api/novabyte/contact`, com verificação Cloudflare Turnstile e honeypot, e o endpoint é fixado em `contact-email.js`. O código desse endpoint não está neste repositório.
 
 Atenção: esse endereço pertence ao projeto de um cliente (Kaia Glow). Se esse projeto mudar, o contato da NovaByte pode parar. Pendente: criar um endpoint próprio da NovaByte (por exemplo, uma função no próprio Cloudflare Pages ou Supabase da NovaByte), trocar o valor em `contact-config.js`, atualizar a verificação em `contact-email.js`, os testes em `scripts/tests/contact-email.test.mjs` e a CSP (`connect-src`) das páginas, e só então validar um envio real. O botão de WhatsApp continua como alternativa.
+
+## Melhorias de 28/12/2026 (branch `melhorias-site-20261228`)
+
+- Home: novo title, H1 e subtítulo com "Site a partir de R$ 1.500"; destaques Kaia Glow, Pacífica Hair, W Prime Elétrica e Giro; LisiDiferi como "Em implantação · Compras ainda não liberadas".
+- Projetos: grupos Clientes, Produtos próprios e Protótipos. Vita Italia sem link público até o checkout funcionar. Frelas e Prospect fora da vitrine. Giro e Pacífica Hair confirmados pelo proprietário como clientes.
+- Preços publicados em `quanto-custa-site-lucas-do-rio-verde.html`. `criacao-de-sites-gratuitos.html` redireciona (meta refresh + canonical, noindex) para o guia de preços e saiu do sitemap.
+- Dúvidas: seção "Condições" com FAQPage gerado a partir do texto visível (o teste `melhorias-20261228.test.mjs` compara os dois).
+- Sobre (`empresa/`): texto do Luanderson, numeração 01/02 e espaço para foto (`data-founder-photo`). Instruções no comentário do HTML; não há imagem provisória.
+- Depoimentos: `testimonials.js` lê `assets/data/depoimentos.json` e só mostra itens com `"autorizado": true` e `"autorizadoEm"`. Lista vazia = seção oculta.
+- Rodapé: "Luanderson Jesus dos Santos · CNPJ 32.370.448/0001-93".
+
+### Registro de leads do contato
+
+Ao tocar em "Preparar mensagem para o WhatsApp", `contact.js` envia o pedido para a Edge Function `novabyte-lead` (Supabase `vajlhodqxskozuxxlujv`) antes de mostrar o link do WhatsApp. Se o registro falhar, o link continua disponível.
+
+- Validação compartilhada: `supabase/functions/novabyte-lead/lead.mjs` (exige e-mail ou WhatsApp, aceite da política, honeypot, tempo mínimo de preenchimento, limite de links).
+- Servidor: Turnstile validado com `TURNSTILE_SECRET_KEY`, limite de 5 envios/hora por IP e 200/hora no total via `nb_security_reserve` (escopo `contact`), IP só como HMAC. Segredos apenas nas variáveis da função.
+- Tabela: `supabase/novabyte-leads.sql` (`public.nb_leads`, RLS ativo, sem acesso anon/authenticated).
+
+Implantação (antes de publicar a branch no GitHub Pages):
+1. Rodar `supabase/novabyte-leads.sql` no SQL Editor (depende de `supabase/security-rate-limits.sql`, já usado pela auditoria).
+2. `supabase secrets set TURNSTILE_SECRET_KEY=<chave secreta do widget 0x4AAAAAAF57SruFrE1J5Wzd>` (no painel Turnstile da Cloudflare). Opcional: `LEAD_HASH_SECRET`.
+3. `supabase functions deploy novabyte-lead --no-verify-jwt --project-ref vajlhodqxskozuxxlujv`.
+4. Enviar um teste autorizado pelo formulário publicado e conferir a linha em `nb_leads`.
+Para desligar sem deploy: `leadEnabled:false` em `contact-config.js`.
