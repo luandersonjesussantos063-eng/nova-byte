@@ -100,4 +100,4 @@ Implantação (antes de publicar a branch no GitHub Pages):
 2. `supabase secrets set TURNSTILE_SECRET_KEY=<chave secreta do widget 0x4AAAAAAF57SruFrE1J5Wzd>` (no painel Turnstile da Cloudflare). Opcional: `LEAD_HASH_SECRET`.
 3. `supabase functions deploy novabyte-lead --no-verify-jwt --project-ref vajlhodqxskozuxxlujv`.
 4. Enviar um teste autorizado pelo formulário publicado e conferir a linha em `nb_leads`.
-Para desligar sem deploy: `leadEnabled:false` em `contact-config.js`.
+**Estado atual: `leadEnabled:false`** em `contact-config.js` (tabela, limpeza e função já estão no Supabase; falta o secret `TURNSTILE_SECRET_KEY`). Para ligar: cadastrar o secret, trocar para `leadEnabled:true` e atualizar o `?v=` em `contato.html`. Os textos de registro da página só aparecem com a gravação ligada.

@@ -76,3 +76,12 @@ test('depoimentos ficam ocultos sem itens reais e autorizados',()=>{
  assert(/<section class="nb-testimonials"[^>]*data-testimonials hidden>/.test(read('index.html')));
  assert(read('testimonials.js').includes("t.autorizado===true"));assert(!read('testimonials.js').includes('innerHTML'));
 });
+
+test('gravação de leads desligada até a chave do Turnstile estar no servidor; textos condicionais', () => {
+  const cfg = fs.readFileSync(new URL('../../contact-config.js', import.meta.url), 'utf8');
+  const page = fs.readFileSync(new URL('../../contato.html', import.meta.url), 'utf8');
+  assert.match(cfg, /leadEnabled:false/);
+  assert.match(page, /data-contact-note data-lead-note="[^"]*registramos seu pedido/);
+  assert.match(page, /data-consent-tail data-lead-text="autorizo o registro[^"]*">autorizo o uso destes dados/);
+  assert.match(fs.readFileSync(new URL('../../contact.js', import.meta.url), 'utf8'), /\[data-lead-note\],\[data-lead-text\]/);
+});

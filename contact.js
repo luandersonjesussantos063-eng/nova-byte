@@ -19,6 +19,10 @@ import {saveLead} from './contact-lead.js?v=20261228-leads';
   const emailEnabled=config?.emailEnabled===true&&Boolean(config.endpoint&&config.turnstileSitekey);
   const leadEnabled=config?.leadEnabled===true&&Boolean(config.leadEndpoint&&config.turnstileSitekey);
   const startedAt=Date.now();
+  if(leadEnabled){
+   // Textos que só valem quando o pedido é gravado no servidor.
+   for(const el of form.querySelectorAll('[data-lead-note],[data-lead-text]'))el.textContent=el.dataset.leadNote||el.dataset.leadText;
+  }
   if(emailEnabled){
    emailButton.hidden=false;
    emailButton.disabled=false;
