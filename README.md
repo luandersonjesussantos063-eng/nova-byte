@@ -93,6 +93,7 @@ Ao tocar em "Preparar mensagem para o WhatsApp", `contact.js` envia o pedido par
 - Validação compartilhada: `supabase/functions/novabyte-lead/lead.mjs` (exige e-mail ou WhatsApp, aceite da política, honeypot, tempo mínimo de preenchimento, limite de links).
 - Servidor: Turnstile validado com `TURNSTILE_SECRET_KEY`, limite de 5 envios/hora por IP e 200/hora no total via `nb_security_reserve` (escopo `contact`), IP só como HMAC. Segredos apenas nas variáveis da função.
 - Tabela: `supabase/novabyte-leads.sql` (`public.nb_leads`, RLS ativo, sem acesso anon/authenticated).
+- Guarda de 12 meses: `nb_leads_purge()` apaga pedidos com mais de 12 meses. Roda todo dia às 03:17 UTC pelo pg_cron (`nb-leads-purge-12-meses`) e, como reforço, após cada novo pedido. Conferir o agendamento com `select * from cron.job;`.
 
 Implantação (antes de publicar a branch no GitHub Pages):
 1. Rodar `supabase/novabyte-leads.sql` no SQL Editor (depende de `supabase/security-rate-limits.sql`, já usado pela auditoria).

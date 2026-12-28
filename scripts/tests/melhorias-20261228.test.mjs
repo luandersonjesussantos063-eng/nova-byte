@@ -37,7 +37,7 @@ test('nenhum segredo no front-end e CSP permite o endpoint',()=>{
  assert(contato.includes('data-contact-consent')&&/type="checkbox"[^>]*required/.test(contato));
  assert(contato.includes('Nosso número tem DDD 31, mas atendemos em Lucas do Rio Verde e em todo o Brasil.'));
  assert(read('privacidade.html').includes('Registro do pedido.'));
- const sql=read('supabase/novabyte-leads.sql');assert(sql.includes('enable row level security'));assert(sql.includes('revoke all on public.nb_leads from public, anon, authenticated'));
+ const sql=read('supabase/novabyte-leads.sql');assert(sql.includes("created_at < now() - interval '12 months'"));assert(/cron\.schedule\('nb-leads-purge-12-meses'/.test(sql));assert(sql.includes('revoke all on function public.nb_leads_purge() from public, anon, authenticated'));assert(read('supabase/functions/novabyte-lead/index.ts').includes('nb_leads_purge'));assert(read('privacidade.html').includes('excluídos automaticamente 12 meses após o envio'));assert(sql.includes('enable row level security'));assert(sql.includes('revoke all on public.nb_leads from public, anon, authenticated'));
 });
 function faqMatches(page){
  const doc=read(page);

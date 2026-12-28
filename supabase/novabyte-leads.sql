@@ -23,5 +23,22 @@ create index if not exists nb_leads_created_at_idx on public.nb_leads (created_a
 alter table public.nb_leads enable row level security;
 revoke all on public.nb_leads from public, anon, authenticated;
 grant select, insert, update, delete on public.nb_leads to service_role;
-comment on table public.nb_leads is 'Pedidos do formulário de contato da NovaByte. Dados pessoais: acesso restrito ao service_role.';
+comment on table public.nb_leads is 'Pedidos do formulário de contato da NovaByte. Dados pessoais: acesso restrito ao service_role. Guarda: 12 meses após o envio.';
+
+-- Guarda de 12 meses: apaga pedidos enviados há mais de 12 meses e devolve quantos foram removidos.
+create or replace function public.nb_leads_purge()
+returns integer language plpgsql security definer set search_path = '' as $$
+declare removed integer;
+begin
+  delete from public.nb_leads where created_at < now() - interval '12 months';
+  get diagnostics removed = row_count;
+  return removed;
+end $$;
+revoke all on function public.nb_leads_purge() from public, anon, authenticated;
+grant execute on function public.nb_leads_purge() to service_role;
 commit;
+
+-- Limpeza automática diária às 03:17 (UTC) pelo pg_cron do Supabase.
+-- Rodar fora da transação acima. cron.schedule com o mesmo nome substitui o agendamento, então pode rodar de novo.
+create extension if not exists pg_cron with schema pg_catalog;
+select cron.schedule('nb-leads-purge-12-meses', '17 3 * * *', $$select public.nb_leads_purge()$$);

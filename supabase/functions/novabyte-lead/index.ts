@@ -93,6 +93,8 @@ Deno.serve(async (req: Request) => {
       method: "POST", headers: { ...db, Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(row), signal: AbortSignal.timeout(5000),
     });
     if (!insert.ok) return json({ success: false, error: "Não foi possível registrar agora." }, 502, origin);
+    // Reforço da guarda de 12 meses: a limpeza diária roda no pg_cron; aqui é só um complemento e não afeta a resposta.
+    await fetch(base + "/rest/v1/rpc/nb_leads_purge", { method: "POST", headers: db, body: "{}", signal: AbortSignal.timeout(3000) }).catch(() => {});
     return json({ success: true }, 201, origin);
   } catch {
     return json({ success: false, error: "Não foi possível registrar agora." }, 502, origin);
