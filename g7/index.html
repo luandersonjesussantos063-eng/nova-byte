@@ -98,7 +98,7 @@ dialog{width:min(480px,calc(100vw - 24px));border:0;border-radius:12px;padding:2
 <dialog id="dlg" aria-label="Detalhes"></dialog><div id="nvs" role="alert" hidden></div><div id="toast" role="status" hidden></div>
 <script src="supabase.js"></script>
 <script>{
-const sbc=supabase.createClient('https://wpbtiolconuyylfpvqeb.supabase.co','sb_publishable_gDLAXHS_QcyvY9uSS3ulvg_Gs4AZbw7',{auth:{flowType:'pkce',storageKey:'g7-login'}});
+const QS0=location.search,sbc=supabase.createClient('https://wpbtiolconuyylfpvqeb.supabase.co','sb_publishable_gDLAXHS_QcyvY9uSS3ulvg_Gs4AZbw7',{auth:{flowType:'pkce',storageKey:'g7-login'}});
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const R=v=>'R$\u00a0'+(Math.round(v*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,00$/,''),pad=n=>String(n).padStart(2,'0'),H=m=>pad(m/60|0)+':'+pad(m%60),M=s=>{const[a,b]=s.split(':');return a*60+ +b};
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dt=s=>new Date(s+'T12:00'),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},today=()=>iso(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
@@ -429,6 +429,6 @@ addEventListener('hashchange',()=>{erro='';draw()});
 let uv=0;const olha=async()=>{if(document.hidden||busy||pend||!area||area!==arNow())return;try{const v=await rpc('g7_ver');if(v!==S.ver&&livre()&&!pend&&!busy)await carrega(1)}catch{}};setInterval(olha,2e4);document.addEventListener('visibilitychange',olha);
 addEventListener('click',e=>{const l=e.target.closest('.cn a');if(l&&l.hash===location.hash){if(D.step===5)reset();D.pl=D.pp=0;up();draw()}});
 
-let ini0=0;const inicio=()=>{if(ini0++)return;const qs=new URLSearchParams(location.search);if(qs.has('cartao')||qs.has('preapproval_id')){history.replaceState(null,'',location.pathname+'#cliente-plano');U.cv=Date.now();delete L.volta;saveL()}D.nm||=L.me.nm;D.tel||=L.me.tel;D.b=L.me.fav||0;if(L.volta&&new URLSearchParams(location.search).size){const v=L.volta;delete L.volta;saveL();history.replaceState(null,'',location.pathname+v)}if(L.vp){D.pl=L.vp;D.vp=1;delete L.vp;saveL()}draw();provs()};
+let ini0=0;const inicio=()=>{if(ini0++)return;const qs=new URLSearchParams(location.search);if(qs.has('cartao')||qs.has('preapproval_id')){history.replaceState(null,'',location.pathname+'#cliente-plano');U.cv=Date.now();delete L.volta;saveL()}D.nm||=L.me.nm;D.tel||=L.me.tel;D.b=L.me.fav||0;if(L.volta&&/[?&](code|error)=/.test(QS0)){const v=L.volta;delete L.volta;saveL();history.replaceState(null,'',location.pathname+v)}if(L.vp){D.pl=L.vp;D.vp=1;delete L.vp;saveL()}draw();provs()};
 sbc.auth.getSession().finally(inicio);
 }</script></body></html>
