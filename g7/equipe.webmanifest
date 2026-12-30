@@ -1,0 +1,23 @@
+{
+ "id": "/g7/equipe",
+ "name": "G7 Barbeiros",
+ "short_name": "G7 Equipe",
+ "start_url": "/g7/#barbeiro",
+ "scope": "/g7/",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
