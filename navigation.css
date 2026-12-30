@@ -10,3 +10,61 @@
 .nb-home:not(.nb-inner) .hero-visual.identity-visual{display:block}
 @media(max-width:760px){.nb-home:not(.nb-inner) .studio-hero{padding-block:40px 50px}.nb-home:not(.nb-inner) .project-grid{grid-template-columns:1fr}.nb-home:not(.nb-inner) .contact-section{padding-block:50px}}
 @media(max-width:380px){.header-contact{display:none}}
+
+/* 30/12/2026 · Acabamento comercial: menu visível, cards completos, clientes e rodapé. */
+.nb-primary-nav{display:none}
+.studio-header .header-contact{display:inline-flex;align-items:center;min-height:42px;padding:10px 18px;border-radius:8px;background:#F39869;color:#0B1526;font-size:13px;font-weight:750;white-space:nowrap}
+.studio-header .header-contact:hover{background:#F5AF8A}
+@media(min-width:1024px){
+ .nb-primary-nav{display:flex;align-items:center;gap:4px;margin-right:12px}
+ .nb-primary-nav a{padding:10px 14px;border-radius:7px;color:#dce6f4;font-size:14px;font-weight:600}
+ .nb-primary-nav a:hover{color:#F5AF8A;background:#ffffff08}
+ .nb-primary-nav a[aria-current="page"]{color:#F5AF8A}
+ .studio-header .menu-toggle{display:none}
+}
+@media(max-width:600px){.studio-header .header-contact{min-height:40px;padding:8px 12px;font-size:12px}}
+@media(max-width:380px){.studio-header .header-contact{display:none}}
+
+/* Imagem do projeto ocupando toda a largura do card (antes ficava em 320px por causa da altura fixa). */
+.nb-home .site-scroll-preview .site-preview-window.nb-completed-preview{width:100%;height:auto;aspect-ratio:16/10}
+.nb-home .nb-completed-preview--wprime{background:#16365f}
+.nb-completed-preview--wprime img{object-fit:contain!important}
+.nb-case-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:#F5AF8A;text-decoration:none}
+.nb-case-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* Checklist da proposta */
+.nb-check-list{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.nb-check-list li{display:flex;align-items:flex-start;gap:10px;color:#dce6f4;font-size:15px;line-height:1.5}
+.nb-check-list .icon{flex:0 0 20px;width:20px;height:20px;margin-top:1px;color:#F39869}
+
+/* Clientes */
+.nb-clients{padding-block:64px}
+.nb-clients-head{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end;margin-bottom:28px}
+.nb-clients-head .studio-actions{justify-content:flex-end;margin:0}
+.nb-client-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nb-client-list a{display:grid;gap:6px;height:100%;padding:22px;border:1px solid #7895bc35;border-radius:12px;background:#0e1b2e;color:#eff3f9;text-decoration:none;transition:border-color .2s,transform .2s}
+.nb-client-list a:hover{border-color:#F39869;transform:translateY(-2px)}
+.nb-client-list strong{font-size:20px;letter-spacing:-.02em}
+.nb-client-list span{font-size:13px;color:#b1c2d9;line-height:1.5}
+@media(max-width:900px){.nb-clients-head{grid-template-columns:1fr}.nb-clients-head .studio-actions{justify-content:flex-start}.nb-client-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nb-clients{padding-block:44px}.nb-client-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nb-client-list a{transition:none}.nb-client-list a:hover{transform:none}}
+
+/* Rodapé completo */
+.nb-footer{padding:56px 0 96px}
+.nb-footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+.nb-footer-brand p{margin:16px 0;color:#b1c2d9;font-size:14px;line-height:1.6;max-width:320px}
+.nb-footer h2{margin:6px 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff}
+.nb-footer nav[aria-labelledby],.nb-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nb-footer nav[aria-labelledby] a,.nb-footer-contact>a:not(.nb-footer-cta),.nb-footer-social{color:#c4d0e1;font-size:14px;padding:5px 0}
+.nb-footer a:hover{color:#F5AF8A}
+.nb-footer-social{display:inline-flex;align-items:center;gap:6px}.nb-footer-social .icon{width:14px;height:14px}
+.nb-footer-contact p{margin:6px 0 12px;color:#b1c2d9;font-size:14px;line-height:1.6}
+.nb-footer-cta{display:inline-flex;padding:11px 18px;border-radius:8px;background:#F39869;color:#0B1526!important;font-size:14px;font-weight:750}
+.nb-footer .footer-bottom{margin-top:40px;font-size:12px;align-items:center}
+.nb-footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px}.nb-footer-legal a{color:#879cb9}
+@media(max-width:900px){.nb-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.nb-footer{padding:40px 0 100px}.nb-footer-grid{grid-template-columns:1fr;gap:26px}.nb-footer .footer-bottom{flex-direction:column;align-items:flex-start}}
+/* Cards de serviço sem numeração de código (visual de modelo pronto): faixa laranja discreta no topo. */
+.nb-home .service-card:before,.nb-home .service-card:nth-child(n):before{content:"";display:block;width:36px;height:3px;border:0;padding:0;background:#F39869;border-radius:2px;margin-bottom:22px}
+.nb-home.nb-inner #servicos .service-card:before{display:none}

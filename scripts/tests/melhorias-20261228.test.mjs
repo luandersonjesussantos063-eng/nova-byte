@@ -62,7 +62,7 @@ test('home, projetos, sobre e rodapé seguem as novas regras',()=>{
  assert(home.includes('<title>Sites, Lojas Virtuais e Sistemas em Lucas do Rio Verde | NovaByte</title>'));
  assert(home.includes('Site a partir de R$ 1.500, com escopo, prazo e valor definidos antes de começar.'));
  assert.deepEqual([...home.matchAll(/<article class="project-card[\s\S]*?<h3>(.*?)<\/h3>/g)].map(m=>m[1]),['Kaia Glow','Pacífica Hair','W Prime Elétrica','Giro']);
- assert(home.includes('LisiDiferi · Em implantação · Compras ainda não liberadas'));
+ assert(!home.includes('LisiDiferi'),'30/12: LisiDiferi saiu da home e segue em /projetos/');assert(read('projetos/index.html').includes('Em implantação · Compras ainda não liberadas'));
  const port=read('projetos/index.html');
  const groups=[...port.matchAll(/<h3 id="grupo-[^"]+">(.*?)<\/h3>/g)].map(m=>m[1]);assert.deepEqual(groups,['Clientes','Produtos próprios','Protótipos']);
  for(const t of ['Protótipo · Loja em desenvolvimento','Em implantação · Compras ainda não liberadas','Protótipo · Imóveis ilustrativos','Produto próprio · Demonstração'])assert(port.includes(t),t);
@@ -84,4 +84,21 @@ test('gravação de leads desligada até a chave do Turnstile estar no servidor;
   assert.match(page, /data-contact-note data-lead-note="[^"]*registramos seu pedido/);
   assert.match(page, /data-consent-tail data-lead-text="autorizo o registro[^"]*">autorizo o uso destes dados/);
   assert.match(fs.readFileSync(new URL('../../contact.js', import.meta.url), 'utf8'), /\[data-lead-note\],\[data-lead-text\]/);
+});
+
+test('30/12: cabeçalho com menu visível, rodapé completo e home sem avisos técnicos', () => {
+  const pages = ['index.html','servicos/index.html','projetos/index.html','empresa/index.html','duvidas/index.html','como-funciona/index.html','avaliacoes/index.html','explorar/index.html','atendimento-local/index.html','projetos/kaia-glow/index.html','projetos/pacifica-hair/index.html','projetos/w-prime-eletrica/index.html','projetos/giro/index.html'];
+  for (const f of pages) {
+    const s = read(f);
+    assert(s.includes('<nav class="nb-primary-nav" aria-label="Seções principais">'), f);
+    assert(s.includes('<a class="header-contact" href="/contato.html">Pedir orçamento</a>'), f);
+    assert(s.includes('aria-controls="studio-menu"'), f);
+    assert(s.includes('Luanderson Jesus dos Santos · CNPJ 32.370.448/0001-93'), f);
+    assert(s.includes('WhatsApp (31) 98377-1576'), f);
+  }
+  assert(read('servicos/index.html').includes('<a href="/servicos/" aria-current="page">Serviços</a>'));
+  const home = read('index.html');
+  assert(!/project-note|project-tech|02 \/ PROJETOS/.test(home));
+  assert.equal((home.match(/class="nb-client-list"/g) || []).length, 1);
+  assert(read('navigation.css').includes('.nb-home .site-scroll-preview .site-preview-window.nb-completed-preview{width:100%'));
 });
