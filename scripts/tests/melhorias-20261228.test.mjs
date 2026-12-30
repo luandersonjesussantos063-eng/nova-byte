@@ -102,3 +102,14 @@ test('30/12: cabeçalho com menu visível, rodapé completo e home sem avisos t�
   assert.equal((home.match(/class="nb-client-list"/g) || []).length, 1);
   assert(read('navigation.css').includes('.nb-home .site-scroll-preview .site-preview-window.nb-completed-preview{width:100%'));
 });
+
+test('30/12: abertura da home mostra lojas reais em vez do vídeo ilustrativo', () => {
+  const home = read('index.html');
+  assert(home.includes('class="hero-visual nb-showcase"'));
+  assert(!home.includes('loja-abrindo') && !home.includes('hero-film'));
+  for (const img of ['kaia-desktop', 'pacifica-desktop', 'kaia-mobile', 'pacifica-mobile']) {
+    assert(home.includes(`/assets/hero/${img}.webp`), img);
+    assert(fs.existsSync(`assets/hero/${img}.webp`), img);
+  }
+  assert(read('navigation.css').includes('@media(prefers-reduced-motion:reduce){.nb-shot-b{animation:none}}'));
+});
