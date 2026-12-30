@@ -68,3 +68,11 @@
 /* Cards de serviço sem numeração de código (visual de modelo pronto): faixa laranja discreta no topo. */
 .nb-home .service-card:before,.nb-home .service-card:nth-child(n):before{content:"";display:block;width:36px;height:3px;border:0;padding:0;background:#F39869;border-radius:2px;margin-bottom:22px}
 .nb-home.nb-inner #servicos .service-card:before{display:none}
+/* Bloco "Quem desenvolve" na home */
+.nb-founder{padding-block:64px;background:#0e1b2e;color:#eff3f9;border-top:1px solid #7895bc26}
+.nb-founder-grid{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;max-width:980px}
+.nb-founder-grid img{width:220px;height:220px;object-fit:cover;border-radius:16px;border:1px solid #7895bc40}
+.nb-founder h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.2;margin:8px 0 14px}
+.nb-founder p:not(.section-index){color:#c4d0e1;line-height:1.7;max-width:620px;margin:0 0 16px}
+.nb-founder .text-link{color:#F5AF8A;font-weight:700}
+@media(max-width:640px){.nb-founder{padding-block:44px}.nb-founder-grid{grid-template-columns:1fr;gap:22px}.nb-founder-grid img{width:140px;height:140px}}
