@@ -61,7 +61,7 @@ test('home, projetos, sobre e rodapé seguem as novas regras',()=>{
  const home=read('index.html');
  assert(home.includes('<title>Sites, Lojas Virtuais e Sistemas em Lucas do Rio Verde | NovaByte</title>'));
  assert(home.includes('Site a partir de R$ 1.500, com escopo, prazo e valor definidos antes de começar.'));
- assert.deepEqual([...home.matchAll(/<article class="project-card[\s\S]*?<h3>(.*?)<\/h3>/g)].map(m=>m[1]),['Kaia Glow','Pacífica Hair','W Prime Elétrica','Giro']);
+ assert.deepEqual([...home.matchAll(/<article class="project-card[\s\S]*?<h3>(.*?)<\/h3>/g)].map(m=>m[1]),['G7 Barbearia','Kaia Glow','Pacífica Hair','W Prime Elétrica','Giro']);
  assert(!home.includes('LisiDiferi'),'30/12: LisiDiferi saiu da home e segue em /projetos/');assert(read('projetos/index.html').includes('Em implantação · Compras ainda não liberadas'));
  const port=read('projetos/index.html');
  const groups=[...port.matchAll(/<h3 id="grupo-[^"]+">(.*?)<\/h3>/g)].map(m=>m[1]);assert.deepEqual(groups,['Clientes','Produtos próprios','Protótipos']);
@@ -87,7 +87,7 @@ test('gravação de leads desligada até a chave do Turnstile estar no servidor;
 });
 
 test('30/12: cabeçalho com menu visível, rodapé completo e home sem avisos técnicos', () => {
-  const pages = ['index.html','servicos/index.html','projetos/index.html','empresa/index.html','duvidas/index.html','como-funciona/index.html','avaliacoes/index.html','explorar/index.html','atendimento-local/index.html','projetos/kaia-glow/index.html','projetos/pacifica-hair/index.html','projetos/w-prime-eletrica/index.html','projetos/giro/index.html'];
+  const pages = ['index.html','servicos/index.html','projetos/index.html','empresa/index.html','duvidas/index.html','como-funciona/index.html','avaliacoes/index.html','explorar/index.html','atendimento-local/index.html','projetos/kaia-glow/index.html','projetos/pacifica-hair/index.html','projetos/w-prime-eletrica/index.html','projetos/giro/index.html','projetos/g7-barbearia/index.html'];
   for (const f of pages) {
     const s = read(f);
     assert(s.includes('<nav class="nb-primary-nav" aria-label="Seções principais">'), f);
